@@ -112,3 +112,76 @@
 .downloading {
   animation: download-pulse 0.3s ease 3;
 }
+/* odnośniki do podstron z arkuszami CKE i wzorami */
+.cke-links {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 14px;
+}
+
+.cke-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	text-decoration: none;
+	transition:
+		border-color var(--t-fast) ease,
+		transform var(--t) var(--ease),
+		box-shadow var(--t) var(--ease);
+}
+
+.cke-link:hover {
+	border-color: var(--line-2);
+	transform: translateY(-2px);
+	box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cke-link-icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 11px;
+	background: var(--surface-2);
+	color: var(--chalk-y);
+}
+
+.cke-link-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.cke-link-text strong {
+	color: var(--text);
+	font-size: 0.95rem;
+}
+
+.cke-link-text span {
+	color: var(--muted);
+	font-size: 0.78rem;
+	margin-top: 2px;
+}
+
+.cke-link-arrow {
+	margin-left: auto;
+	color: var(--text-2);
+	transition: transform var(--t) var(--ease), color var(--t-fast) ease;
+}
+
+.cke-link:hover .cke-link-arrow {
+	transform: translateX(3px);
+	color: var(--chalk-y);
+}
+
+@media (max-width: 560px) {
+	.cke-links {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

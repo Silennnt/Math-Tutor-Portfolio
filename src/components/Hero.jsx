@@ -1,9 +1,27 @@
 import "./Hero.css";
+import { routeHref } from "../utils/routes";
 
 const Hero = () => {
 	return (
 		<section id="hero">
 			<div className="student-panel-wrapper">
+				<a href={routeHref("/arkusze")} data-nav="" className="btn btn-sheets">
+					<svg
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						aria-hidden="true"
+					>
+						<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+						<polyline points="14 2 14 8 20 8" />
+					</svg>
+					Arkusze CKE
+				</a>
 				<a
 					href="https://tablica.dcmath.edu.pl/login"
 					className="btn btn-student"

@@ -1,0 +1,825 @@
+/* Podstrony „Arkusze CKE” i „Wzory”: ten sam granat, kreda i Manrope co strona główna. */
+
+.subpage {
+	min-height: 100vh;
+	padding-bottom: 120px;
+}
+
+.sub-container {
+	width: 100%;
+	max-width: 980px;
+	margin: 0 auto;
+	padding: 0 20px;
+	position: relative;
+	z-index: 1;
+}
+
+/* ---------- nagłówek ---------- */
+.sub-hero {
+	position: relative;
+	padding: 128px 0 8px;
+}
+
+.sub-hero h1 {
+	font-size: clamp(2.2rem, 7vw, 3.6rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+	margin: 0 0 0.9rem;
+	color: var(--text);
+}
+
+.sub-lead {
+	max-width: 640px;
+	color: var(--text-2);
+	font-size: 1rem;
+	line-height: 1.65;
+	margin: 0 0 28px;
+}
+
+.sub-tabs {
+	display: inline-flex;
+	gap: 4px;
+	padding: 4px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+}
+
+.sub-tabs a {
+	padding: 9px 18px;
+	border-radius: 10px;
+	color: var(--text-2);
+	font-weight: 700;
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+}
+
+.sub-tabs a:hover {
+	color: var(--text);
+}
+
+.sub-tabs a.active {
+	background: var(--chalk-w);
+	color: var(--board);
+	box-shadow: 0 2px 0 #b9b2a3;
+}
+
+.sub-section {
+	padding: 32px 0 0;
+}
+
+/* ---------- filtry ---------- */
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 22px;
+	align-items: flex-end;
+	padding: 16px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+}
+
+.seg {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.seg-label {
+	font-size: 0.68rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.seg-buttons {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 3px;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: 12px;
+}
+
+.seg-buttons button {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--text-2);
+	font: inherit;
+	font-weight: 700;
+	font-size: 0.85rem;
+	padding: 8px 14px;
+	border-radius: 9px;
+	cursor: pointer;
+	transition: background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t) var(--ease);
+}
+
+.seg-buttons button:hover {
+	color: var(--text);
+}
+
+.seg-buttons button:active {
+	transform: scale(0.96);
+}
+
+.seg-buttons button.active {
+	background: var(--surface-2);
+	color: var(--text);
+	box-shadow: inset 0 -2px 0 var(--chalk-y);
+}
+
+.year-select {
+	appearance: none;
+	font: inherit;
+	font-weight: 700;
+	font-size: 0.85rem;
+	color: var(--text);
+	background-color: var(--bg);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a4afc3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	padding: 10px 36px 10px 14px;
+	min-width: 160px;
+	cursor: pointer;
+	transition: border-color var(--t-fast) ease;
+}
+
+.year-select:hover,
+.year-select:focus-visible {
+	border-color: var(--line-2);
+	outline: none;
+}
+
+.result-count {
+	margin: 18px 4px 14px;
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+
+.result-count strong {
+	color: var(--text);
+}
+
+.link-btn {
+	appearance: none;
+	border: 0;
+	background: none;
+	padding: 0;
+	font: inherit;
+	font-weight: 700;
+	color: var(--chalk-y);
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ---------- roczniki ---------- */
+.years {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.year-card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	padding: 18px;
+	animation: cardIn 0.45s var(--ease) both;
+	animation-delay: calc(var(--i, 0) * 40ms);
+	transition: border-color var(--t-fast) ease, transform var(--t) var(--ease);
+}
+
+.year-card:hover {
+	border-color: var(--line-2);
+}
+
+@keyframes cardIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.year-head {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	margin-bottom: 14px;
+}
+
+.year-head h2 {
+	margin: 0;
+	font-size: 1.75rem;
+	font-weight: 800;
+	color: var(--text);
+	letter-spacing: -0.01em;
+}
+
+.year-meta {
+	padding: 4px 10px;
+	border: 1px solid var(--line-2);
+	border-radius: 999px;
+	color: var(--text-2);
+	font-size: 0.78rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.year-link {
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px 10px;
+	border-radius: 10px;
+	color: var(--text-2);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color var(--t-fast) ease, background-color var(--t-fast) ease;
+}
+
+.year-link:hover {
+	color: var(--text);
+	background: var(--surface-2);
+}
+
+.exam-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 8px;
+}
+
+.exam-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 14px 16px;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+}
+
+.exam-info {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.exam-info strong {
+	display: block;
+	color: var(--text);
+	font-size: 1.02rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.exam-code {
+	display: block;
+	color: var(--text-2);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	font-variant-numeric: tabular-nums;
+	margin-top: 3px;
+	opacity: 0.85;
+}
+
+.level-dot {
+	flex: none;
+	width: 4px;
+	height: 36px;
+	border-radius: 4px;
+}
+
+.level-podstawowy {
+	background: var(--chalk-b);
+}
+
+.level-rozszerzony {
+	background: var(--chalk-p);
+}
+
+.exam-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.exam-actions .pill {
+	padding: 9px 14px;
+	font-size: 0.85rem;
+}
+
+/* przyciski-pigułki */
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	border: 1px solid var(--line-2);
+	background: transparent;
+	color: var(--text-2);
+	font: inherit;
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color var(--t-fast) ease,
+		border-color var(--t-fast) ease,
+		color var(--t-fast) ease,
+		box-shadow var(--t) var(--ease),
+		transform var(--t) var(--ease);
+}
+
+.pill:hover {
+	border-color: var(--text-2);
+	color: var(--text);
+	transform: translateY(-1px);
+}
+
+.pill:active {
+	transform: translateY(1px);
+	transition-duration: 0.08s;
+}
+
+.pill-main {
+	background: var(--chalk-w);
+	color: var(--board);
+	border-color: transparent;
+	box-shadow: 0 2px 0 #b9b2a3;
+}
+
+.pill-main:hover {
+	background: #fff;
+	color: var(--board);
+	border-color: transparent;
+	box-shadow:
+		0 3px 0 #b9b2a3,
+		0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.pill-muted {
+	color: var(--muted);
+	border-style: dashed;
+}
+
+/* ---------- archiwum i karty informacyjne ---------- */
+.archive {
+	margin-top: 14px;
+	padding: 18px;
+	border: 1px dashed var(--line-2);
+	border-radius: 18px;
+}
+
+.archive h3,
+.info-card h3 {
+	margin: 0 0 6px;
+	font-size: 1rem;
+	font-weight: 800;
+	color: var(--text);
+}
+
+.archive p,
+.info-card p {
+	margin: 0 0 12px;
+	color: var(--text-2);
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+
+.archive-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.info-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 14px;
+	margin-top: 28px;
+}
+
+.info-card {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+}
+
+.info-card .card-btn {
+	margin-top: auto;
+	align-self: flex-start;
+	padding: 9px 14px;
+	font-size: 0.82rem;
+}
+
+.info-card--accent {
+	border-color: rgba(236, 217, 138, 0.35);
+	background:
+		linear-gradient(rgba(236, 217, 138, 0.05), rgba(236, 217, 138, 0.05)),
+		var(--surface);
+}
+
+.text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--chalk-y);
+	font-weight: 700;
+	font-size: 0.88rem;
+	text-decoration: none;
+	transition: transform var(--t) var(--ease), opacity var(--t-fast) ease;
+}
+
+.text-link:hover {
+	transform: translateX(3px);
+}
+
+/* ---------- wzory ---------- */
+.formula-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.formula-actions {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--text-2);
+	font-size: 0.85rem;
+	font-weight: 700;
+	cursor: pointer;
+	user-select: none;
+}
+
+.switch input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.switch-track {
+	position: relative;
+	width: 34px;
+	height: 20px;
+	border-radius: 20px;
+	background: var(--bg);
+	border: 1px solid var(--line-2);
+	transition: background-color var(--t-fast) ease, border-color var(--t-fast) ease;
+}
+
+.switch-track::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--text-2);
+	transition: transform var(--t) var(--ease), background-color var(--t-fast) ease;
+}
+
+.switch input:checked + .switch-track {
+	background: var(--surface-2);
+	border-color: var(--chalk-y);
+}
+
+.switch input:checked + .switch-track::after {
+	transform: translateX(14px);
+	background: var(--chalk-y);
+}
+
+.switch input:focus-visible + .switch-track {
+	outline: 2px solid var(--chalk-b);
+	outline-offset: 2px;
+}
+
+.formula-intro {
+	margin: 16px 4px 18px;
+	color: var(--text-2);
+	font-size: 0.92rem;
+	line-height: 1.6;
+	max-width: 720px;
+}
+
+.print-title {
+	display: none;
+}
+
+.formula-grid {
+	columns: 2 400px;
+	column-gap: 14px;
+}
+
+.formula-card {
+	break-inside: avoid;
+	margin: 0 0 14px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	padding: 16px 18px 8px;
+	animation: cardIn 0.45s var(--ease) both;
+	animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+.formula-card h3 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 6px;
+	font-size: 0.78rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--chalk-y);
+}
+
+.formula-card ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.formula-card li {
+	padding: 8px 0;
+	border-top: 1px solid var(--line);
+}
+
+.formula-card li:first-child {
+	border-top: 0;
+}
+
+.formula-tex {
+	overflow-x: auto;
+	overflow-y: hidden;
+	color: var(--text);
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+}
+
+.formula-tex .katex-display {
+	margin: 0.35em 0;
+	text-align: left;
+}
+
+.formula-tex .katex-display > .katex {
+	text-align: left;
+}
+
+.formula-tex .katex {
+	font-size: 1.08em;
+}
+
+.formula-note {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 2px;
+	color: var(--muted);
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.badge-r {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 4px;
+	border-radius: 5px;
+	background: rgba(234, 170, 164, 0.14);
+	color: var(--chalk-p);
+	font-size: 0.66rem;
+	font-weight: 800;
+	letter-spacing: 0;
+}
+
+.page-loading {
+	min-height: 100vh;
+}
+
+/* ---------- telefon ---------- */
+@media (max-width: 720px) {
+	.sub-hero {
+		padding-top: 88px;
+	}
+
+	.years {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.filters {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.seg-buttons {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.seg-buttons button {
+		padding: 9px 4px;
+		font-size: 0.8rem;
+		line-height: 1.25;
+	}
+
+	.year-select {
+		width: 100%;
+	}
+
+	.exam-actions {
+		width: 100%;
+	}
+
+	.exam-actions .pill {
+		flex: 1 1 auto;
+		justify-content: center;
+	}
+
+	.formula-toolbar {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.formula-actions {
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 10px;
+		min-width: 0;
+	}
+
+	.formula-actions .pill-main {
+		order: -1;
+		flex: 1 1 100%;
+		justify-content: center;
+		padding: 10px 12px;
+	}
+
+	.formula-tabs button {
+		font-size: 0.76rem;
+		padding: 8px 4px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.year-card,
+	.formula-card {
+		animation: none;
+	}
+}
+
+/* ---------- wydruk: biała kartka, bez menu ---------- */
+@media print {
+	@page {
+		margin: 12mm;
+	}
+
+	html,
+	body {
+		background: #fff !important;
+		background-image: none !important;
+		color: #000 !important;
+	}
+
+	body::before,
+	body::after {
+		display: none !important;
+	}
+
+	.sub-hero,
+	.student-panel-wrapper,
+	.formula-toolbar,
+	.formula-intro,
+	.info-grid,
+	.filters,
+	.result-count {
+		display: none !important;
+	}
+
+	.subpage {
+		padding: 0;
+		min-height: 0;
+	}
+
+	.sub-section {
+		padding: 0;
+	}
+
+	.print-title {
+		display: block;
+		margin: 0 0 8px;
+		font-size: 14pt;
+		color: #000;
+	}
+
+	.formula-grid {
+		columns: 2;
+		column-gap: 8mm;
+	}
+
+	.formula-card,
+	.year-card {
+		animation: none;
+		background: #fff !important;
+		border: 1px solid #bbb;
+		border-radius: 6px;
+		padding: 8px 10px 4px;
+		margin-bottom: 6mm;
+	}
+
+	.formula-card h3 {
+		color: #000;
+	}
+
+	.formula-card li {
+		border-top-color: #ddd;
+		padding: 4px 0;
+	}
+
+	.formula-tex,
+	.formula-tex .katex {
+		color: #000;
+		overflow: visible;
+	}
+
+	.formula-tex .katex {
+		font-size: 0.92em;
+	}
+
+	.formula-note {
+		color: #444;
+	}
+
+	.badge-r {
+		border: 1px solid #000;
+		background: none;
+		color: #000;
+	}
+}
+
+/* arkusze próbne i pokazowe */
+.probne {
+	margin-top: 34px;
+}
+
+.years + .probne {
+	padding-top: 30px;
+	border-top: 1px solid var(--line);
+}
+
+.probne-head h2 {
+	margin: 0 0 6px;
+	font-size: 1.35rem;
+	font-weight: 800;
+	color: var(--text);
+}
+
+.probne-head p {
+	margin: 0 0 16px;
+	color: var(--text-2);
+	font-size: 0.9rem;
+	line-height: 1.6;
+	max-width: 640px;
+}
+

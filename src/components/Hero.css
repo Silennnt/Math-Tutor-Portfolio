@@ -725,3 +725,52 @@
 		height: 16px;
 	}
 }
+
+/* przycisk do podstrony z arkuszami, obok Panelu ucznia */
+.student-panel-wrapper {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.btn-sheets {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: rgba(17, 26, 43, 0.85);
+	border: 1px solid var(--line-2);
+	color: var(--text);
+	text-decoration: none;
+	transition:
+		background-color var(--t-fast) ease,
+		border-color var(--t-fast) ease,
+		transform var(--t) var(--ease);
+}
+
+.btn-sheets:hover {
+	border-color: var(--text-2);
+	background: var(--surface-2);
+	transform: translateY(-2px);
+}
+
+.btn-sheets:active {
+	transform: translateY(1px);
+}
+
+@media (max-width: 600px) {
+	.student-panel-wrapper {
+		gap: 8px;
+	}
+
+	.btn-sheets {
+		padding: 0 14px;
+		min-height: 42px;
+		font-size: 0.8rem;
+		gap: 6px;
+	}
+
+	.btn-sheets svg {
+		width: 16px;
+		height: 16px;
+	}
+}

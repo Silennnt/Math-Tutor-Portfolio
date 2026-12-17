@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Materials.css';
+import { routeHref } from '../utils/routes';
 
 const Materials = () => {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -71,6 +72,34 @@ const Materials = () => {
           <p style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.8rem', textAlign: 'center', fontFamily: 'var(--font-mono)' }}>
             Rzetelna praca z błędami i konsekwentne dążenie do celu to podstawa moich zajęć.
           </p>
+        </div>
+
+        <div className="cke-links">
+          <a className="cke-link" href={routeHref('/arkusze')} data-nav="">
+            <span className="cke-link-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </span>
+            <span className="cke-link-text">
+              <strong>Arkusze CKE</strong>
+              <span>Wszystkie matury z matematyki z kluczami</span>
+            </span>
+            <span className="cke-link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a className="cke-link" href={routeHref('/wzory')} data-nav="">
+            <span className="cke-link-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 4H6l6 8-6 8h12" />
+              </svg>
+            </span>
+            <span className="cke-link-text">
+              <strong>Wzory maturalne</strong>
+              <span>Karta wzorów i zależności spoza karty</span>
+            </span>
+            <span className="cke-link-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
