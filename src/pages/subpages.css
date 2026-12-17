@@ -592,6 +592,42 @@
 	font-size: 1.08em;
 }
 
+/* tabela wartości trygonometrycznych */
+.trig-table {
+	width: 100%;
+	max-width: 380px;
+	margin: 6px 0 8px;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--line-2);
+	border-radius: 12px;
+	overflow: hidden;
+	text-align: center;
+	color: var(--text);
+}
+.trig-table th,
+.trig-table td {
+	padding: 9px 8px;
+	border-top: 1px solid var(--line);
+	border-left: 1px solid var(--line);
+}
+.trig-table thead th {
+	border-top: 0;
+	background: var(--surface-2);
+	color: var(--chalk-y);
+}
+.trig-table th:first-child,
+.trig-table td:first-child {
+	border-left: 0;
+}
+.trig-table tbody th {
+	background: rgba(23, 34, 58, 0.55);
+	color: var(--chalk-y);
+}
+.trig-table .katex {
+	font-size: 1.12em;
+}
+
 /* rysunki trójkątów charakterystycznych */
 .tri-row {
 	display: grid;
@@ -847,6 +883,14 @@
 
 	.formula-card h3 {
 		color: #000;
+	}
+
+	.trig-table,
+	.trig-table th,
+	.trig-table td {
+		color: #000 !important;
+		background: #fff !important;
+		border-color: #bbb !important;
 	}
 
 	.tri-line {

@@ -211,9 +211,7 @@ export const WZORY = {
 		{
 			title: "Trygonometria",
 			items: [
-				{
-					tex: t`\begin{array}{c|ccc} & 30^\circ & 45^\circ & 60^\circ\\\hline \sin & \tfrac12 & \tfrac{\sqrt2}{2} & \tfrac{\sqrt3}{2}\\ \cos & \tfrac{\sqrt3}{2} & \tfrac{\sqrt2}{2} & \tfrac12\\ \operatorname{tg} & \tfrac{\sqrt3}{3} & 1 & \sqrt3\end{array}`,
-				},
+				{ fig: "tabela-tryg", note: "wartości dla kątów 30°, 45° i 60°" },
 				{ tex: t`\sin(90^\circ-\alpha)=\cos\alpha\qquad \operatorname{tg}(90^\circ-\alpha)=\dfrac1{\operatorname{tg}\alpha}` },
 				{ tex: t`\sin(180^\circ-\alpha)=\sin\alpha\qquad \cos(180^\circ-\alpha)=-\cos\alpha` },
 				{ tex: t`\operatorname{tg}^2\alpha+1=\dfrac{1}{\cos^2\alpha}` },

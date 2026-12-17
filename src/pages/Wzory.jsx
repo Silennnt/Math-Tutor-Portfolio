@@ -4,6 +4,7 @@ import SubHeader from "./SubHeader";
 import { useSubReveal } from "./useSubReveal";
 import Tex from "../components/Tex";
 import SpecialTriangles from "../components/SpecialTriangles";
+import TrigTable from "../components/TrigTable";
 import { WZORY } from "../data/wzory";
 import { KARTA_WZOROW_CKE } from "../data/arkusze";
 import { sectionHref } from "../utils/routes";
@@ -111,6 +112,8 @@ const Wzory = () => {
 										<li key={it.tex || it.fig} className={it.poziom === "R" && s.poziom !== "R" ? "is-r" : undefined}>
 											{it.fig === "trojkaty" ? (
 												<SpecialTriangles />
+											) : it.fig === "tabela-tryg" ? (
+												<TrigTable />
 											) : (
 												<div className="formula-tex">
 													<Tex tex={it.tex} block />
