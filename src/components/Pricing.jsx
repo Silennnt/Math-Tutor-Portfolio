@@ -1,4 +1,3 @@
-import React from 'react';
 import './Pricing.css';
 
 const Pricing = () => {
@@ -6,23 +5,13 @@ const Pricing = () => {
     <section id="pricing">
       <div className="grid-bg"></div>
 
-      {/* Animowana figura 3D dla sekcji Cennik */}
-      <div className="scene-3d-4">
-        <div className="tri-spin" style={{ animationDuration: '18s', animationDirection: 'reverse' }}>
-          <div className="tri-face tf1" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)', background: 'rgba(244,114,182,0.04)' }}>α</div>
-          <div className="tri-face tf2" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)', background: 'rgba(244,114,182,0.04)' }}>β</div>
-          <div className="tri-face tf3" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)', background: 'rgba(244,114,182,0.04)' }}>γ</div>
-          <div className="tri-face tf4" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)', background: 'rgba(244,114,182,0.04)' }}>θ</div>
-          <div className="tri-face tf5" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)', background: 'rgba(244,114,182,0.04)' }}>φ</div>
-          <div className="tri-face tf6" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)', background: 'rgba(244,114,182,0.04)' }}>ω</div>
-        </div>
-      </div>
+
 
       <div className="container">
         <div className="section-header">
           <span className="tag">// Cennik</span>
           <h2>Przejrzyste<br /><span className="gradient-text">pakiety</span></h2>
-          <p style={{ color: '#94a3b8', fontSize: '0.88rem', marginTop: '0.5rem' }}>
+          <p style={{ color: '#a4afc3', fontSize: '0.88rem', marginTop: '0.5rem' }}>
             Cena za godzinę lekcyjną (60 min).
           </p>
         </div>

@@ -1,10 +1,9 @@
-import React from "react";
 import BottomNav from "./components/BottomNav";
-import FloatingMath from "./components/FloatingMath";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Offer from "./components/Offer";
 import Materials from "./components/Materials";
+import MockExam from "./components/MockExam";
 import Pricing from "./components/Pricing";
 import Contact from "./components/Contact";
 import { useScrollAnimations } from "./utils/useScrollAnimations";
@@ -14,11 +13,11 @@ function App() {
 	useScrollAnimations();
 	return (
 		<div>
-			<FloatingMath />
 			<Hero />
 			<About />
 			<Offer />
 			<Materials />
+			<MockExam />
 			<Pricing />
 			<Contact />
 			<BottomNav />

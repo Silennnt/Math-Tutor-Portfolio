@@ -21,10 +21,10 @@
 
 .about-card:hover {
 	transform: perspective(1000px) translateY(-6px) rotateX(2deg);
-	border-color: rgba(0, 229, 255, 0.35);
+	border-color: rgba(232, 236, 243, 0.21);
 	box-shadow:
 		0 20px 40px rgba(0, 0, 0, 0.4),
-		0 0 30px rgba(0, 229, 255, 0.1);
+		0 0 30px rgba(232, 236, 243, 0.06);
 }
 
 .about-card::before {
@@ -45,9 +45,9 @@
 	aspect-ratio: 4 / 5;
 	border-radius: 24px;
 	padding: 10px;
-	background: rgba(0, 229, 255, 0.05);
-	border: 1px solid rgba(0, 229, 255, 0.2);
-	box-shadow: 0 0 40px rgba(0, 229, 255, 0.1);
+	background: rgba(232, 236, 243, 0.03);
+	border: 1px solid rgba(232, 236, 243, 0.12);
+	box-shadow: 0 0 40px rgba(232, 236, 243, 0.06);
 	margin: 0 auto 20px auto;
 }
 
@@ -81,7 +81,7 @@
 
 .about-desc {
 	font-size: 0.88rem;
-	color: #94a3b8;
+	color: #a4afc3;
 	line-height: 1.6;
 	margin-bottom: 0.8rem;
 }
@@ -97,7 +97,7 @@
 .stat-item {
 	text-align: center;
 	padding: 10px 6px;
-	background: rgba(0, 229, 255, 0.05);
+	background: rgba(232, 236, 243, 0.03);
 	border: 1px solid var(--border);
 	border-radius: var(--r);
 }
@@ -134,21 +134,21 @@
 }
 
 .badge-cyan {
-	border-color: rgba(0, 229, 255, 0.4);
+	border-color: rgba(232, 236, 243, 0.24);
 	color: var(--cyan);
-	background: rgba(0, 229, 255, 0.08);
+	background: rgba(232, 236, 243, 0.048);
 }
 
 .badge-violet {
-	border-color: rgba(168, 85, 247, 0.4);
+	border-color: rgba(169, 203, 230, 0.4);
 	color: var(--violet);
-	background: rgba(168, 85, 247, 0.08);
+	background: rgba(169, 203, 230, 0.08);
 }
 
 .badge-pink {
-	border-color: rgba(244, 114, 182, 0.4);
+	border-color: rgba(234, 170, 164, 0.4);
 	color: var(--pink);
-	background: rgba(244, 114, 182, 0.08);
+	background: rgba(234, 170, 164, 0.08);
 }
 
 /* 3d objects */

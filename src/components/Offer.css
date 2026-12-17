@@ -8,7 +8,7 @@
   width: 600px;
   height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 229, 255, 0.06) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(232, 236, 243, 0.036) 0%, transparent 65%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -151,7 +151,7 @@
 
 .step-item.in-view .step-dot {
   border-color: var(--cyan);
-  box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+  box-shadow: 0 0 14px rgba(232, 236, 243, 0.3);
 }
 
 .step-item.in-view .step-dot-inner {
@@ -174,7 +174,7 @@
 .step-item.in-view .step-card {
   transform: translateX(0);
   opacity: 1;
-  border-color: rgba(0, 229, 255, 0.18);
+  border-color: rgba(232, 236, 243, 0.108);
 }
 
 .step-card::before {
@@ -211,7 +211,7 @@
 
 .step-card p {
   font-size: 0.84rem;
-  color: #94a3b8;
+  color: #a4afc3;
   line-height: 1.7;
   margin-bottom: 0.8rem;
 }
@@ -227,14 +227,14 @@
   font-family: var(--font-mono);
   padding: 0.25em 0.7em;
   border-radius: 100px;
-  background: rgba(0, 229, 255, 0.08);
-  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(232, 236, 243, 0.048);
+  border: 1px solid rgba(232, 236, 243, 0.12);
   color: var(--cyan);
 }
 
 .step-tag.violet {
-  background: rgba(168, 85, 247, 0.08);
-  border-color: rgba(168, 85, 247, 0.2);
+  background: rgba(169, 203, 230, 0.08);
+  border-color: rgba(169, 203, 230, 0.2);
   color: var(--violet);
 }
 
@@ -262,7 +262,7 @@
 }
 
 .mode-detail-card:hover {
-  border-color: rgba(0, 229, 255, 0.35);
+  border-color: rgba(232, 236, 243, 0.21);
 }
 
 .mdc-header {
@@ -284,13 +284,13 @@
 }
 
 .mdc-icon.c {
-  background: rgba(0, 229, 255, 0.1);
-  border: 1px solid rgba(0, 229, 255, 0.25);
+  background: rgba(232, 236, 243, 0.06);
+  border: 1px solid rgba(232, 236, 243, 0.15);
 }
 
 .mdc-icon.v {
-  background: rgba(168, 85, 247, 0.1);
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  background: rgba(169, 203, 230, 0.1);
+  border: 1px solid rgba(169, 203, 230, 0.25);
 }
 
 .mdc-title {
@@ -318,7 +318,7 @@
   align-items: flex-start;
   gap: 7px;
   font-size: 0.79rem;
-  color: #cbd5e1;
+  color: #e8ecf3;
   line-height: 1.5;
 }
 
@@ -340,8 +340,8 @@
   font-size: 0.75rem;
   font-family: var(--font-mono);
   color: var(--violet);
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.2);
+  background: rgba(169, 203, 230, 0.08);
+  border: 1px solid rgba(169, 203, 230, 0.2);
   border-radius: 100px;
   padding: 0.3em 0.8em;
   margin-top: 0.8rem;
@@ -356,8 +356,8 @@
   align-items: center;
   gap: 12px;
   padding: 18px 20px;
-  background: rgba(0, 229, 255, 0.04);
-  border: 1px solid rgba(0, 229, 255, 0.12);
+  background: rgba(232, 236, 243, 0.024);
+  border: 1px solid rgba(232, 236, 243, 0.072);
   border-radius: 16px;
   margin-top: 6px;
 }
@@ -365,7 +365,7 @@
 .compare-row svg { flex-shrink: 0; }
 .compare-row p {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: #a4afc3;
   line-height: 1.6;
 }
 

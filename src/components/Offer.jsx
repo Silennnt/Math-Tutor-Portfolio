@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './Offer.css';
 
 const Offer = () => {
@@ -9,27 +9,9 @@ const Offer = () => {
       <div className="offer-glow"></div>
       <div className="grid-bg"></div>
 
-      <div className="scene-3d-3">
-        <div className="cube" style={{ animationDuration: '20s' }}>
-          <div className="cube-face cf-front">x</div>
-          <div className="cube-face cf-back">y</div>
-          <div className="cube-face cf-right">z</div>
-          <div className="cube-face cf-left">a</div>
-          <div className="cube-face cf-top">b</div>
-          <div className="cube-face cf-bottom">c</div>
-        </div>
-      </div>
 
-      <div className="scene-3d-8">
-        <div className="cube" style={{ animationDuration: '17s', animationDirection: 'reverse' }}>
-          <div className="cube-face cf-front" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)' }}>+</div>
-          <div className="cube-face cf-back" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)' }}>-</div>
-          <div className="cube-face cf-right" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)' }}>×</div>
-          <div className="cube-face cf-left" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)' }}>÷</div>
-          <div className="cube-face cf-top" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)' }}>≈</div>
-          <div className="cube-face cf-bottom" style={{ borderColor: 'rgba(244,114,182,0.3)', color: 'rgba(244,114,182,0.4)' }}>%</div>
-        </div>
-      </div>
+
+
 
       <div className="container">
         <div className="section-header">
@@ -72,9 +54,9 @@ const Offer = () => {
 
         <div className="mode-panels">
           <div className={`mode-panel ${activeTab === 'process' ? 'active' : ''}`}>
-            <div className="process-steps">
+            <div className="process-steps" id="process-steps">
               <div className="process-line">
-                <div className="process-line-fill" style={{ height: '100%' }}></div>
+                <div className="process-line-fill" id="line-fill"></div>
               </div>
 
               <div className="step-item in-view">
@@ -148,10 +130,16 @@ const Offer = () => {
 
               <div className="mode-detail-card in-view">
                 <div className="mdc-header">
-                  <div className="mdc-icon c">🖥️</div>
+                  <div className="mdc-icon c" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="2" y="3" width="20" height="14" rx="2" />
+                      <line x1="8" y1="21" x2="16" y2="21" />
+                      <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                  </div>
                   <div>
                     <div className="mdc-title">Zajęcia Online</div>
-                    <div className="mdc-sub">Dowolne miejsce · Polska </div>
+                    <div className="mdc-sub">Dowolne miejsce · Polska</div>
                   </div>
                 </div>
                 <div className="feature-grid">
@@ -166,7 +154,12 @@ const Offer = () => {
 
               <div className="mode-detail-card in-view">
                 <div className="mdc-header">
-                  <div className="mdc-icon v">📍</div>
+                  <div className="mdc-icon v" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
                   <div>
                     <div className="mdc-title">Zajęcia Stacjonarne</div>
                     <div className="mdc-sub">Radzionków i okolice</div>

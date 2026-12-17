@@ -23,7 +23,7 @@
 
 .contact-header p {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: #a4afc3;
 }
 
 .contact-actions {
@@ -63,7 +63,7 @@
 
 .contact-btn:hover,
 .contact-btn:active {
-  background: rgba(0, 229, 255, 0.06);
+  background: rgba(232, 236, 243, 0.036);
   color: var(--cyan);
 }
 
@@ -78,18 +78,18 @@
 }
 
 .ci-green {
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: rgba(181, 216, 168, 0.12);
+  border: 1px solid rgba(181, 216, 168, 0.3);
 }
 
 .ci-cyan {
-  background: rgba(0, 229, 255, 0.1);
-  border: 1px solid rgba(0, 229, 255, 0.3);
+  background: rgba(232, 236, 243, 0.06);
+  border: 1px solid rgba(232, 236, 243, 0.18);
 }
 
 .ci-orange {
-  background: rgba(251, 146, 60, 0.1);
-  border: 1px solid rgba(251, 146, 60, 0.3);
+  background: rgba(236, 217, 138, 0.1);
+  border: 1px solid rgba(236, 217, 138, 0.3);
 }
 
 .contact-btn-meta {

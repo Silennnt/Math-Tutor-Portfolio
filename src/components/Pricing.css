@@ -20,14 +20,14 @@
 }
 
 .price-card:hover {
-  border-color: rgba(0, 229, 255, 0.4);
-  box-shadow: 0 0 25px rgba(0, 229, 255, 0.1);
+  border-color: rgba(232, 236, 243, 0.24);
+  box-shadow: 0 0 25px rgba(232, 236, 243, 0.06);
 }
 
 .price-card.featured {
-  border-color: rgba(0, 229, 255, 0.5);
-  background: linear-gradient(135deg, rgba(0, 229, 255, 0.07), rgba(168, 85, 247, 0.05));
-  box-shadow: 0 0 40px rgba(0, 229, 255, 0.1);
+  border-color: rgba(232, 236, 243, 0.3);
+  background: linear-gradient(135deg, rgba(232, 236, 243, 0.042), rgba(169, 203, 230, 0.05));
+  box-shadow: 0 0 40px rgba(232, 236, 243, 0.06);
 }
 
 .price-card.featured::before {
@@ -62,7 +62,7 @@
 
 .price-card .desc {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #a4afc3;
   margin-bottom: 1.4rem;
   line-height: 1.65;
 }
@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #cbd5e1;
+  color: #e8ecf3;
 }
 
 .price-features li:last-child {
@@ -123,7 +123,7 @@
 
 .promo-badge {
   display: inline-block;
-  background: rgba(0, 229, 255, 0.1);
+  background: rgba(232, 236, 243, 0.06);
   color: var(--cyan);
   border: 1px solid var(--border);
   font-family: var(--font-mono);

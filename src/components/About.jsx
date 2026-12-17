@@ -1,20 +1,10 @@
-import React from "react";
 import "./About.css";
 
 const About = () => {
 	return (
 		<section id="about">
 			<div className="grid-bg"></div>
-			<div className="scene-3d-6">
-				<div className="cube" style={{ animationDuration: "25s" }}>
-					<div className="cube-face cf-front">sin</div>
-					<div className="cube-face cf-back">cos</div>
-					<div className="cube-face cf-right">tg</div>
-					<div className="cube-face cf-left">ctg</div>
-					<div className="cube-face cf-top">sec</div>
-					<div className="cube-face cf-bottom">csc</div>
-				</div>
-			</div>
+
 
 			<div className="container">
 				<div className="section-header">
@@ -27,12 +17,10 @@ const About = () => {
 				</div>
 
 				<div className="about-card">
-					{/* large profile image */}
 					<div className="about-large-image">
-						<img src="/profile.jpg" alt="Dawid Chrząszcz" />
+						<img src="/profile.webp" alt="Dawid Chrząszcz, korepetytor matematyki" width="800" height="1067" loading="lazy" decoding="async" />
 					</div>
 
-					{/* author details */}
 					<div className="about-header-text">
 						<strong>Dawid Chrząszcz</strong>
 						<span>Student Wydziału Matematyki Stosowanej</span>
@@ -63,7 +51,6 @@ const About = () => {
 						, a nie tylko z pamięci.
 					</p>
 
-					{/* stats */}
 					<div className="stat-row">
 						<div className="stat-item">
 							<span className="stat-num">3+</span>
@@ -79,7 +66,6 @@ const About = () => {
 						</div>
 					</div>
 
-					{/* badges */}
 					<div className="badge-row">
 						<span className="badge badge-cyan">Logiczne myślenie</span>
 						<span className="badge badge-violet">Matura rozszerzona</span>

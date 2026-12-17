@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './Materials.css';
 
 const Materials = () => {
@@ -6,51 +6,25 @@ const Materials = () => {
   const [downloadText, setDownloadText] = useState('Pobierz arkusz (PDF)');
 
   const handleDownload = () => {
+    const link = document.createElement('a');
+    link.href = '/Matura_Rozszerzenie_DCMath.pdf';
+    link.download = 'Matura_Rozszerzenie_DCMath.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
     setIsDownloading(true);
-    const states = [
-      { t: 0, label: '⬇ Pobieranie... 0%' },
-      { t: 400, label: '⬇ Pobieranie... 35%' },
-      { t: 900, label: '⬇ Pobieranie... 72%' },
-      { t: 1400, label: '⬇ Pobieranie... 98%' },
-      { t: 1800, label: '✓ Pobrano! Sprawdź Pobrane' },
-    ];
-
-    states.forEach(s => {
-      setTimeout(() => {
-        setDownloadText(s.label);
-      }, s.t);
-    });
-
+    setDownloadText('✓ Pobrano, sprawdź folder Pobrane');
     setTimeout(() => {
       setIsDownloading(false);
       setDownloadText('Pobierz arkusz (PDF)');
-
-      const link = document.createElement('a');
-      link.href = '/Matura_Rozszerzenie_DCMath.pdf';
-      link.download = 'Matura_Rozszerzenie_DCMath.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }, 3200);
+    }, 2500);
   };
 
   return (
     <section id="materials">
       <div className="grid-bg"></div>
       <div className="materials-glow"></div>
-
-      {}
-      <div className="scene-3d-7">
-        <div className="tri-spin" style={{ animationDuration: '22s', animationDirection: 'reverse' }}>
-          <div className="tri-face tf1" style={{ borderColor: 'rgba(0,229,255,0.3)', color: 'rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.04)' }}>E</div>
-          <div className="tri-face tf2" style={{ borderColor: 'rgba(0,229,255,0.3)', color: 'rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.04)' }}>m</div>
-          <div className="tri-face tf3" style={{ borderColor: 'rgba(0,229,255,0.3)', color: 'rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.04)' }}>c²</div>
-          <div className="tri-face tf4" style={{ borderColor: 'rgba(0,229,255,0.3)', color: 'rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.04)' }}>G</div>
-          <div className="tri-face tf5" style={{ borderColor: 'rgba(0,229,255,0.3)', color: 'rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.04)' }}>h</div>
-          <div className="tri-face tf6" style={{ borderColor: 'rgba(0,229,255,0.3)', color: 'rgba(0,229,255,0.4)', background: 'rgba(0,229,255,0.04)' }}>v</div>
-        </div>
-      </div>
-
       <div className="container">
         <div className="section-header">
           <span className="tag">// Wymagający trening</span>
@@ -58,18 +32,25 @@ const Materials = () => {
         </div>
 
         <div className="material-card">
-          <h3>📄 Autorski Arkusz Maturalny - Rozszerzenie</h3>
+          <h3>Autorski arkusz maturalny: rozszerzenie</h3>
           <p>
             Udostępniam autorski arkusz, który wymaga pełnego zaangażowania i weryfikuje rzeczywistą wiedzę. 
-            Zasady są przejrzyste: <strong style={{ color: 'var(--text)' }}>brak gotowych odpowiedzi i omówień.</strong> 
+            Zasady są przejrzyste: <strong style={{ color: 'var(--text)' }}>brak gotowych odpowiedzi i omówień.</strong>{' '}
             To doskonała okazja, aby samodzielnie zmierzyć się z zadaniami o wysokim stopniu trudności przed przystąpieniem do właściwego egzaminu.
           </p>
 
           <div className="pdf-preview">
-            <div className="pdf-icon">📕</div>
+            <div className="pdf-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </div>
             <div className="pdf-meta">
-              <strong>Arkusz Maturalny – Rozszerzenie</strong>
-              <span>DC Math · Plik PDF · ~2 MB · 24 strony</span>
+              <strong>Arkusz maturalny: rozszerzenie</strong>
+              <span>DC Math · Plik PDF · 0,4 MB · 27 stron</span>
             </div>
           </div>
 

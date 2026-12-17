@@ -8,15 +8,15 @@
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(169, 203, 230, 0.1) 0%, transparent 65%);
   top: -150px;
   right: -150px;
   pointer-events: none;
 }
 
 .material-card {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.12), rgba(0, 229, 255, 0.08));
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: linear-gradient(135deg, rgba(169, 203, 230, 0.12), rgba(232, 236, 243, 0.048));
+  border: 1px solid rgba(169, 203, 230, 0.3);
   border-radius: var(--r2);
   padding: 32px 24px;
   position: relative;
@@ -43,7 +43,7 @@
 
 .material-card p {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #a4afc3;
   margin-bottom: 1.5rem;
   line-height: 1.7;
 }
@@ -63,7 +63,7 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #ef4444, #dc2626);
+  background: linear-gradient(135deg, #eaaaa4, #d9928c);
   display: flex;
   align-items: center;
   justify-content: center;

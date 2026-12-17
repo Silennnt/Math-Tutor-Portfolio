@@ -1,0 +1,728 @@
+/* Oprawa graficzna spójna z aplikacją tablicy (logowanie, panel ucznia i nauczyciela):
+   granat, kolory kredy, font Manrope, bez gradientów na tekście i neonowych poświat.
+   Ładowany po wszystkich stylach komponentów, więc nadpisuje stary motyw. */
+
+:root {
+	--board: #0d1320;
+	--bg: #090e18;
+	--bg2: #0d1320;
+	--bg3: #111a2b;
+	--surface: #111a2b;
+	--surface-2: #17223a;
+	--line: #1f2b44;
+	--line-2: #2c3a58;
+	--text: #e8ecf3;
+	--text-2: #a4afc3;
+	--muted: #6c7894;
+	--chalk-w: #f1ede3;
+	--chalk-y: #ecd98a;
+	--chalk-p: #eaaaa4;
+	--chalk-b: #a9cbe6;
+	--chalk-g: #b5d8a8;
+
+	/* stare nazwy zmiennych zostają, zmieniają się tylko kolory */
+	--cyan: var(--chalk-y);
+	--cyan2: var(--chalk-y);
+	--violet: var(--chalk-b);
+	--violet2: var(--chalk-b);
+	--pink: var(--chalk-p);
+	--cyan-bright: var(--chalk-y);
+	--violet-bright: var(--chalk-b);
+	--pink-bright: var(--chalk-p);
+	--border: var(--line);
+	--glass-bg: rgba(17, 26, 43, 0.88);
+	--glass-brd: var(--line);
+	--glow-c: none;
+	--glow-v: none;
+
+	--font-head: "Manrope", system-ui, sans-serif;
+	--font-body: "Manrope", system-ui, sans-serif;
+	--font-mono: "Manrope", system-ui, sans-serif;
+
+	--r: 14px;
+	--r2: 18px;
+}
+
+/* tło jak w panelu ucznia i logowaniu */
+body {
+	background-color: var(--bg);
+	background-image:
+		radial-gradient(1100px 600px at 12% -8%, rgba(64, 96, 160, 0.22), transparent 60%),
+		radial-gradient(900px 520px at 100% 10%, rgba(122, 96, 74, 0.12), transparent 60%),
+		radial-gradient(1200px 700px at 50% 120%, rgba(30, 52, 96, 0.35), transparent 65%),
+		linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+	background-size: auto, auto, auto, 48px 48px, 48px 48px;
+	background-attachment: fixed;
+	font-family: var(--font-body);
+}
+
+body::before {
+	background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(3, 6, 12, 0.55) 100%);
+	opacity: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	letter-spacing: -0.02em;
+}
+
+/* siatka sekcji: biała, delikatna, jak na tablicy */
+.grid-bg {
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+	background-size: 48px 48px;
+}
+
+/* ---------- tekst bez gradientów ---------- */
+.gradient-text,
+.hero-h1 .line2 {
+	background: none;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	-webkit-text-fill-color: currentColor;
+	color: var(--chalk-y);
+}
+
+.hero-h1 {
+	font-weight: 800;
+	letter-spacing: -0.035em;
+}
+
+.section-header h2 {
+	letter-spacing: -0.03em;
+}
+
+.tag {
+	font-family: var(--font-body);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	color: var(--chalk-y);
+	border-color: var(--line-2);
+	background: rgba(17, 26, 43, 0.6);
+}
+
+/* ---------- bez neonowych poświat ---------- */
+.hero-glow-1,
+.hero-glow-2,
+.offer-glow,
+.materials-glow {
+	display: none;
+}
+
+.hero-dot {
+	background: var(--chalk-g);
+	box-shadow: 0 0 0 4px rgba(181, 216, 168, 0.15);
+	animation: none;
+}
+
+/* ---------- przyciski jak w panelach ---------- */
+.btn {
+	border-radius: 12px;
+	font-family: var(--font-body);
+	font-weight: 700;
+}
+
+.btn-primary,
+.btn-violet {
+	background: var(--chalk-w);
+	color: var(--board);
+	border: 1px solid transparent;
+	box-shadow: 0 2px 0 #b9b2a3;
+}
+
+.btn-primary:hover,
+.btn-violet:hover:not(:disabled) {
+	background: #fff;
+	box-shadow: 0 2px 0 #b9b2a3;
+	transform: none;
+}
+
+.btn-primary:active,
+.btn-violet:active {
+	transform: translateY(1px);
+	box-shadow: 0 1px 0 #b9b2a3;
+}
+
+.btn-ghost {
+	border-color: var(--line-2);
+	color: var(--text-2);
+}
+
+.btn-ghost:hover {
+	border-color: var(--text-2);
+	color: var(--text);
+	box-shadow: none;
+}
+
+.btn-student {
+	background: var(--chalk-w);
+	color: var(--board);
+	border: 1px solid transparent;
+	box-shadow: 0 2px 0 #b9b2a3;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.btn-student:hover {
+	background: #fff;
+	color: var(--board);
+	border-color: transparent;
+	box-shadow: 0 2px 0 #b9b2a3;
+	transform: none;
+}
+
+/* ---------- karty: granatowe, cienka ramka, cień zamiast poświaty ---------- */
+.about-card,
+.contact-card,
+.material-card,
+.price-card,
+.step-card,
+.mode-detail-card {
+	background: rgba(17, 26, 43, 0.88);
+	border: 1px solid var(--line);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.about-card:hover,
+.price-card:hover {
+	border-color: var(--line-2);
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.about-card::before,
+.material-card::before,
+.material-card::after,
+.step-card::before {
+	display: none;
+}
+
+.about-large-image {
+	box-shadow: none;
+	background: var(--board);
+	border: 1px solid var(--line-2);
+}
+
+/* podgląd tablicy w hero = wygląd tablicy z aplikacji */
+.interactive-board-preview {
+	background: var(--board);
+	border: 1px solid var(--line-2);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.board-header {
+	background: var(--bg);
+	border-bottom: 2px solid #6b5440;
+}
+
+.board-grid-inner {
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+	background-size: 28px 28px;
+}
+
+.board-header .dot-red {
+	background: var(--chalk-p);
+}
+.board-header .dot-yellow {
+	background: var(--chalk-y);
+}
+.board-header .dot-green {
+	background: var(--chalk-g);
+}
+
+/* ---------- oferta ---------- */
+.mode-toggle {
+	background: var(--surface);
+	border-color: var(--line);
+}
+
+.mode-toggle-pill {
+	background: var(--surface-2);
+	box-shadow: inset 0 -2px 0 var(--chalk-y);
+}
+
+.mode-btn {
+	font-family: var(--font-body);
+	color: var(--text-2);
+}
+
+.mode-btn.active {
+	color: var(--text);
+}
+
+.process-line {
+	background: var(--line-2);
+}
+
+.process-line-fill {
+	background: var(--chalk-y);
+}
+
+.step-dot {
+	background: var(--bg);
+	border-color: var(--line-2);
+}
+
+.step-dot-inner,
+.step-item.in-view .step-dot-inner {
+	background: var(--chalk-y);
+	box-shadow: none;
+}
+
+.step-tag {
+	font-family: var(--font-body);
+	background: var(--surface-2);
+	border-color: transparent;
+	color: var(--text-2);
+}
+
+.step-tag.violet {
+	color: var(--chalk-b);
+}
+
+/* ---------- materiały ---------- */
+.pdf-icon {
+	background: var(--surface-2);
+}
+
+.pdf-preview {
+	background: var(--board);
+	border-color: var(--line);
+}
+
+/* ---------- cennik ---------- */
+.price-card.featured {
+	background: var(--board);
+	border-color: var(--line-2);
+	box-shadow:
+		0 0 0 1px rgba(236, 217, 138, 0.25),
+		0 24px 50px rgba(0, 0, 0, 0.35);
+}
+
+.price-card.featured::before {
+	background: var(--chalk-y);
+	color: var(--board);
+	font-family: var(--font-body);
+	font-weight: 800;
+}
+
+.promo-badge {
+	background: rgba(236, 217, 138, 0.12);
+	border-color: rgba(236, 217, 138, 0.35);
+	color: var(--chalk-y);
+	font-family: var(--font-body);
+}
+
+.price-features .check {
+	color: var(--chalk-g);
+}
+
+/* ---------- dolna nawigacja ---------- */
+.bottom-nav {
+	background: rgba(17, 26, 43, 0.94);
+	border: 1px solid var(--line-2);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.nav-indicator {
+	background: var(--surface-2);
+	box-shadow: inset 0 -2px 0 var(--chalk-y);
+}
+
+.bottom-nav a {
+	font-family: var(--font-body);
+	font-weight: 700;
+	color: var(--muted);
+}
+
+.bottom-nav a.active {
+	color: var(--text);
+}
+
+/* ---------- stonowany pasek przewijania (jak w aplikacji) ---------- */
+html,
+html * {
+	scrollbar-color: var(--line-2) var(--bg);
+}
+
+html:hover ::-webkit-scrollbar-thumb,
+body:active ::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:hover {
+	background: var(--line-2);
+	border: 3px solid var(--bg);
+	box-shadow: none;
+	animation: none;
+}
+
+/* dawny font „mono” to teraz Manrope: drobne etykiety jak .cc-label w panelach */
+.stat-num,
+.price-big {
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.step-num,
+.eyebrow-content,
+.board-title,
+.cursor-label {
+	font-weight: 700;
+}
+
+/* ===================== Mikroanimacje i płynne przejścia ===================== */
+:root {
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--t-fast: 0.18s;
+	--t: 0.28s;
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 16px;
+}
+
+a,
+button {
+	-webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+	outline: 2px solid var(--chalk-y);
+	outline-offset: 3px;
+	border-radius: 10px;
+}
+
+/* przyciski: lekkie uniesienie, wciśnięcie przy kliknięciu */
+.btn,
+.btn-student {
+	transition:
+		background-color var(--t-fast) ease,
+		border-color var(--t-fast) ease,
+		color var(--t-fast) ease,
+		box-shadow var(--t) var(--ease),
+		transform var(--t) var(--ease);
+	will-change: transform;
+}
+
+.btn-primary:hover,
+.btn-violet:hover:not(:disabled),
+.btn-student:hover {
+	transform: translateY(-2px);
+	box-shadow:
+		0 3px 0 #b9b2a3,
+		0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.btn-ghost:hover {
+	transform: translateY(-2px);
+	background: rgba(23, 34, 58, 0.6);
+}
+
+.btn:active,
+.btn-student:active {
+	transform: translateY(1px);
+	transition-duration: 0.08s;
+}
+
+.btn svg {
+	transition: transform var(--t) var(--ease);
+}
+
+.btn-primary:hover svg,
+.btn-student:hover svg {
+	transform: rotate(-8deg) scale(1.08);
+}
+
+.btn-violet:hover:not(:disabled) svg {
+	transform: translateY(2px);
+}
+
+/* karty: delikatne uniesienie i jaśniejsza ramka */
+.step-card,
+.mode-detail-card,
+.about-card,
+.material-card,
+.contact-card {
+	transition:
+		border-color var(--t) ease,
+		box-shadow var(--t) var(--ease),
+		transform var(--t) var(--ease),
+		opacity 0.6s ease;
+}
+
+.step-card:hover,
+.mode-detail-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--line-2);
+	box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.about-card:hover {
+	transform: none;
+}
+
+.price-card {
+	transition:
+		border-color var(--t) ease,
+		box-shadow var(--t) var(--ease),
+		transform 0.65s var(--ease),
+		opacity 0.65s ease;
+}
+
+.price-card.visible:hover {
+	transform: translateY(-4px);
+	transition-duration: var(--t);
+}
+
+.about-large-image img {
+	transition: transform 0.6s var(--ease);
+}
+
+.about-large-image:hover img {
+	transform: scale(1.03);
+}
+
+.about-large-image {
+	overflow: hidden;
+}
+
+/* kontakt: tło wiersza, ikona i strzałka przesuwają się płynnie */
+.contact-btn {
+	transition:
+		background-color var(--t-fast) ease,
+		color var(--t-fast) ease,
+		padding-left var(--t) var(--ease);
+}
+
+.contact-btn:hover {
+	background: rgba(23, 34, 58, 0.7);
+	color: var(--text);
+	padding-left: 28px;
+}
+
+.contact-btn-icon,
+.contact-btn-arrow {
+	transition:
+		transform var(--t) var(--ease),
+		color var(--t-fast) ease;
+}
+
+.contact-btn:hover .contact-btn-icon {
+	transform: scale(1.06);
+}
+
+.contact-btn:hover .contact-btn-arrow {
+	color: var(--chalk-y);
+}
+
+/* znaczniki i plakietki */
+.badge,
+.step-tag {
+	transition:
+		transform var(--t-fast) var(--ease),
+		border-color var(--t-fast) ease;
+}
+
+.badge:hover,
+.step-tag:hover {
+	transform: translateY(-1px);
+}
+
+/* przełącznik w ofercie i dolne menu */
+.mode-btn,
+.bottom-nav a {
+	transition:
+		color var(--t-fast) ease,
+		transform var(--t) var(--ease);
+}
+
+.mode-btn:hover:not(.active) {
+	color: var(--text);
+}
+
+.bottom-nav a:hover {
+	color: var(--text);
+}
+
+.bottom-nav a:active {
+	transform: scale(0.94);
+}
+
+.bottom-nav a svg {
+	transition: transform var(--t) var(--ease);
+}
+
+.bottom-nav a.active svg {
+	transform: translateY(-1px);
+}
+
+/* panel trybu pracy: łagodne przejście między zakładkami */
+.mode-panel.active {
+	animation: panelIn 0.4s var(--ease) both;
+}
+
+@keyframes panelIn {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* pojawianie się sekcji przy przewijaniu: krócej i spokojniej */
+.reveal {
+	transform: translateY(18px);
+	transition:
+		opacity 0.7s ease,
+		transform 0.7s var(--ease),
+		border-color var(--t) ease,
+		box-shadow var(--t) var(--ease);
+}
+
+/* wejście hero przy załadowaniu strony */
+.hero-eyebrow,
+.hero-h1,
+.hero-sub,
+.hero-ctas,
+.hero-image-side,
+.student-panel-wrapper {
+	animation: heroIn 0.8s var(--ease) both;
+}
+
+.hero-h1 {
+	animation-delay: 0.08s;
+}
+.hero-sub {
+	animation-delay: 0.16s;
+}
+.hero-ctas {
+	animation-delay: 0.24s;
+}
+.hero-image-side {
+	animation-delay: 0.3s;
+}
+.student-panel-wrapper {
+	animation-delay: 0.35s;
+}
+
+@keyframes heroIn {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* szanuj ustawienie „ogranicz ruch” w systemie */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		animation-delay: 0s !important;
+		transition-duration: 0.01ms !important;
+	}
+	.reveal,
+	#about .stat-item,
+	#about .badge {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+}
+
+/* ---------- poprawki: ikony zamiast emoji ---------- */
+.pdf-icon {
+	color: var(--chalk-p);
+	border: 1px solid var(--line-2);
+}
+
+.mdc-icon.c {
+	color: var(--chalk-b);
+	background: var(--surface-2);
+	border-color: var(--line-2);
+}
+
+.mdc-icon.v {
+	color: var(--chalk-y);
+	background: var(--surface-2);
+	border-color: var(--line-2);
+}
+
+/* ---------- runda 2: czytelność drobnych napisów ---------- */
+.bottom-nav a {
+	font-size: 0.62rem;
+	letter-spacing: 0.06em;
+}
+
+.stat-lbl {
+	font-size: 0.7rem;
+	color: var(--text-2);
+}
+
+.tag {
+	font-size: 0.74rem;
+}
+
+.hero-sub,
+.about-desc,
+.step-card p {
+	color: var(--text-2);
+}
+
+.price-old {
+	color: var(--muted);
+}
+
+/* wyraźny tekst na jasnym przycisku pobierania */
+.btn-violet span {
+	letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+	.stat-lbl {
+		font-size: 0.6rem !important;
+		line-height: 1.35;
+	}
+}
+
+/* ---------- runda 3: telefon ---------- */
+.math-equation {
+	font-size: clamp(1.35rem, 5.2vw, 2.2rem);
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.stat-lbl {
+		text-transform: none;
+		letter-spacing: 0;
+		font-size: 0.68rem !important;
+		hyphens: none;
+	}
+	.hero-eyebrow {
+		text-align: center;
+	}
+}
+
+.math-equation sup {
+  font-size: 0.6em;
+  vertical-align: 0.75em;
+  line-height: 0;
+}
