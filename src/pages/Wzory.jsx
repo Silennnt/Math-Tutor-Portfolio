@@ -3,6 +3,7 @@ import "katex/dist/katex.min.css";
 import SubHeader from "./SubHeader";
 import { useSubReveal } from "./useSubReveal";
 import Tex from "../components/Tex";
+import SpecialTriangles from "../components/SpecialTriangles";
 import { WZORY } from "../data/wzory";
 import { KARTA_WZOROW_CKE } from "../data/arkusze";
 import { sectionHref } from "../utils/routes";
@@ -107,10 +108,14 @@ const Wzory = () => {
 								</h3>
 								<ul>
 									{s.items.map((it) => (
-										<li key={it.tex} className={it.poziom === "R" && s.poziom !== "R" ? "is-r" : undefined}>
-											<div className="formula-tex">
-												<Tex tex={it.tex} block />
-											</div>
+										<li key={it.tex || it.fig} className={it.poziom === "R" && s.poziom !== "R" ? "is-r" : undefined}>
+											{it.fig === "trojkaty" ? (
+												<SpecialTriangles />
+											) : (
+												<div className="formula-tex">
+													<Tex tex={it.tex} block />
+												</div>
+											)}
 											{(it.note || (it.poziom === "R" && s.poziom !== "R")) && (
 												<p className="formula-note">
 													{it.poziom === "R" && s.poziom !== "R" && (

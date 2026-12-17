@@ -592,6 +592,53 @@
 	font-size: 1.08em;
 }
 
+/* rysunki trójkątów charakterystycznych */
+.tri-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin: 4px 0 6px;
+}
+.tri-fig {
+	margin: 0;
+	text-align: center;
+}
+.tri-fig svg {
+	width: 100%;
+	height: auto;
+	max-width: 240px;
+	display: block;
+	margin: 0 auto;
+}
+.tri-fig figcaption {
+	color: var(--text-2);
+	font-size: 0.78rem;
+	font-weight: 700;
+}
+.tri-line {
+	fill: rgba(236, 217, 138, 0.06);
+	stroke: var(--text);
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+.tri-mark,
+.tri-arc {
+	fill: none;
+	stroke: var(--chalk-y);
+	stroke-width: 1.6;
+}
+.tri-ang {
+	fill: var(--chalk-y);
+	font-size: 12px;
+	font-weight: 700;
+}
+.tri-side {
+	fill: var(--text);
+	font-size: 15px;
+	font-weight: 700;
+	font-style: italic;
+}
+
 .formula-note {
 	display: flex;
 	align-items: center;
@@ -800,6 +847,22 @@
 
 	.formula-card h3 {
 		color: #000;
+	}
+
+	.tri-line {
+		fill: none;
+		stroke: #000;
+	}
+	.tri-mark,
+	.tri-arc {
+		stroke: #555;
+	}
+	.tri-ang,
+	.tri-side {
+		fill: #000;
+	}
+	.tri-fig figcaption {
+		color: #333;
 	}
 
 	.formula-card li {

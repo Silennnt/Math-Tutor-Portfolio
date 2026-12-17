@@ -82,7 +82,7 @@ export const WZORY = {
 		{
 			title: "Trójkąt",
 			items: [
-				{ tex: t`\dfrac{a}{\sin\alpha}=\dfrac{b}{\sin\beta}=\dfrac{c}{\sin\gamma}=2R`, note: "twierdzenie sinusów" },
+				{ tex: t`\dfrac{a}{\sin\alpha}=\dfrac{b}{\sin\beta}=\dfrac{c}{\sin\gamma}=2R`, note: "twierdzenie sinusów", poziom: "R" },
 				{ tex: t`c^2=a^2+b^2-2ab\cos\gamma`, note: "twierdzenie cosinusów" },
 				{ tex: t`P=\tfrac12 a h_a=\tfrac12 ab\sin\gamma` },
 				{ tex: t`P=\sqrt{p(p-a)(p-b)(p-c)},\quad p=\dfrac{a+b+c}{2}`, note: "wzór Herona" },
@@ -202,6 +202,13 @@ export const WZORY = {
 				{ tex: t`\alpha+\gamma=\beta+\delta=180^\circ`, note: "czworokąt wpisany w okrąg" },
 				{ tex: t`a+c=b+d`, note: "czworokąt opisany na okręgu" },
 				{ tex: t`d=a\sqrt2`, note: "przekątna kwadratu" },
+			],
+		},
+		{
+			title: "Trójkąty 30°-60°-90° i 45°-45°-90°",
+			items: [
+				{ fig: "trojkaty", note: "naprzeciw kąta 30° leży bok dwa razy krótszy od przeciwprostokątnej" },
+				{ tex: t`a,\ a\sqrt3,\ 2a\qquad a,\ a,\ a\sqrt2`, note: "zależności między bokami" },
 			],
 		},
 		{
