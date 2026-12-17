@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import SubHeader from "./SubHeader";
+import { useSubReveal } from "./useSubReveal";
 import { ARKUSZE, ARCHIWUM, CKE_PAGES, PROBNE, CKE_MATERIALY, CKE_MATERIALY_F2015 } from "../data/arkusze";
 import { routeHref, sectionHref } from "../utils/routes";
 import "./subpages.css";
@@ -131,6 +132,8 @@ const Arkusze = () => {
 		setRodzaj("all");
 	};
 
+	useSubReveal();
+
 	return (
 		<main className="subpage">
 			<SubHeader route="/arkusze" tag="// Matura z matematyki" title="Arkusze" accent="CKE">
@@ -173,56 +176,59 @@ const Arkusze = () => {
 						)}
 					</p>
 
-					<div className="years">
-						{grupy.map(([klucz, lista], i) => (
-							<article className="year-card" key={klucz} style={{ "--i": i }}>
-								<div className="year-head">
-									<h2>{lista[0].rok}</h2>
-									<span className="year-meta">Formuła {lista[0].formula} · maj</span>
-									<a className="year-link" href={lista[0].strona} target="_blank" rel="noopener noreferrer">
-										Strona CKE <ExtIcon />
-									</a>
-								</div>
-								<ul className="exam-list">
-									{lista.map((a) => (
-										<ExamRow a={a} key={a.kod} />
-									))}
-								</ul>
-							</article>
-						))}
-					</div>
-
-					{probne.length > 0 && (
-						<div className="probne">
-							<div className="probne-head">
-								<h2>Arkusze próbne i pokazowe CKE</h2>
-								<p>
-									Próbne matury, testy diagnostyczne i arkusze pokazowe, które CKE publikowała przed
-									maturą, w nowej i starej formule.
-								</p>
-							</div>
-							<div className="years">
-								{probne.map((p, i) => (
-									<article className="year-card" key={p.id} style={{ "--i": i }}>
-										<div className="year-head">
-											<h2>{p.nazwa}</h2>
-											<span className="year-meta">
-												{p.typ} · formuła {p.formula}
-											</span>
-											<a className="year-link" href={p.formula === "2015" ? CKE_MATERIALY_F2015 : CKE_MATERIALY} target="_blank" rel="noopener noreferrer">
-												Strona CKE <ExtIcon />
-											</a>
-										</div>
-										<ul className="exam-list">
-											{p.arkusze.map((a) => (
-												<ExamRow a={a} key={a.kod} />
-											))}
-										</ul>
-									</article>
-								))}
-							</div>
+					{/* nowy klucz po zmianie filtrów: karty wchodzą płynnie od nowa */}
+					<div className="results" key={`${rodzaj}-${poziom}-${formula}-${rok}`}>
+						<div className="years">
+							{grupy.map(([klucz, lista], i) => (
+								<article className="year-card" key={klucz} style={{ "--i": i }}>
+									<div className="year-head">
+										<h2>{lista[0].rok}</h2>
+										<span className="year-meta">Formuła {lista[0].formula} · maj</span>
+										<a className="year-link" href={lista[0].strona} target="_blank" rel="noopener noreferrer">
+											Strona CKE <ExtIcon />
+										</a>
+									</div>
+									<ul className="exam-list">
+										{lista.map((a) => (
+											<ExamRow a={a} key={a.kod} />
+										))}
+									</ul>
+								</article>
+							))}
 						</div>
-					)}
+
+						{probne.length > 0 && (
+							<div className="probne">
+								<div className="probne-head">
+									<h2>Arkusze próbne i pokazowe CKE</h2>
+									<p>
+										Próbne matury, testy diagnostyczne i arkusze pokazowe, które CKE publikowała przed
+										maturą, w nowej i starej formule.
+									</p>
+								</div>
+								<div className="years">
+									{probne.map((p, i) => (
+										<article className="year-card" key={p.id} style={{ "--i": i }}>
+											<div className="year-head">
+												<h2>{p.nazwa}</h2>
+												<span className="year-meta">
+													{p.typ} · formuła {p.formula}
+												</span>
+												<a className="year-link" href={p.formula === "2015" ? CKE_MATERIALY_F2015 : CKE_MATERIALY} target="_blank" rel="noopener noreferrer">
+													Strona CKE <ExtIcon />
+												</a>
+											</div>
+											<ul className="exam-list">
+												{p.arkusze.map((a) => (
+													<ExamRow a={a} key={a.kod} />
+												))}
+											</ul>
+										</article>
+									))}
+								</div>
+							</div>
+						)}
+					</div>
 
 					{pokazArchiwum && (
 						<div className="archive">

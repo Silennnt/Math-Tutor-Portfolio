@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { routeHref, sectionHref } from "../utils/routes";
 import "./BottomNav.css";
 
@@ -64,6 +64,8 @@ const icons = {
 
 const BottomNav = ({ route = "/" }) => {
 	const isHome = route === "/";
+	const navRef = useRef(null);
+	const lastWidth = useRef(0);
 
 	// na podstronach wskaźnik ustawiamy od razu pod aktywną zakładką
 	useLayoutEffect(() => {
@@ -83,6 +85,47 @@ const BottomNav = ({ route = "/" }) => {
 		return () => window.removeEventListener("resize", place);
 	}, [isHome, route]);
 
+	// przy przejściu strona główna <-> podstrona pasek płynnie zmienia szerokość
+	useLayoutEffect(() => {
+		const nav = navRef.current;
+		if (!nav) return;
+		const to = nav.getBoundingClientRect().width;
+		const from = lastWidth.current;
+		lastWidth.current = to;
+		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		if (!from || Math.abs(from - to) < 1 || reduce) return;
+
+		nav.classList.add("bottom-nav--morph");
+		nav.style.width = `${from}px`;
+		nav.getBoundingClientRect(); // wymuś układ ze starą szerokością
+		nav.style.transition = "width 0.55s cubic-bezier(0.22, 1, 0.36, 1)";
+		nav.style.width = `${to}px`;
+		const done = (e) => {
+			if (e && (e.target !== nav || e.propertyName !== "width")) return;
+			nav.removeEventListener("transitionend", done);
+			nav.style.width = "";
+			nav.style.transition = "";
+			nav.classList.remove("bottom-nav--morph");
+		};
+		nav.addEventListener("transitionend", done);
+		const t = setTimeout(done, 800);
+		return () => {
+			clearTimeout(t);
+			// przerwane w połowie: następna animacja rusza z bieżącej szerokości
+			if (nav.style.width) lastWidth.current = nav.getBoundingClientRect().width;
+			done();
+		};
+	}, [isHome]);
+
+	// pilnuj aktualnej szerokości (zmiana okna)
+	useLayoutEffect(() => {
+		const onResize = () => {
+			if (navRef.current && !navRef.current.style.width) lastWidth.current = navRef.current.getBoundingClientRect().width;
+		};
+		window.addEventListener("resize", onResize);
+		return () => window.removeEventListener("resize", onResize);
+	}, []);
+
 	const links = isHome
 		? [
 				{ href: "#hero", section: "hero", icon: "home", label: "Start", active: true },
@@ -100,7 +143,7 @@ const BottomNav = ({ route = "/" }) => {
 			];
 
 	return (
-		<nav className={`bottom-nav${isHome ? "" : " bottom-nav--sub"}`} id="bottom-nav" aria-label="Nawigacja">
+		<nav ref={navRef} className={`bottom-nav${isHome ? "" : " bottom-nav--sub"}`} id="bottom-nav" aria-label="Nawigacja">
 			<div className="nav-indicator" id="nav-indicator"></div>
 			{links.map((l) => (
 				<a

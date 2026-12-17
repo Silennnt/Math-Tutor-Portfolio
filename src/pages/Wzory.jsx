@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "katex/dist/katex.min.css";
 import SubHeader from "./SubHeader";
+import { useSubReveal } from "./useSubReveal";
 import Tex from "../components/Tex";
 import { WZORY } from "../data/wzory";
 import { KARTA_WZOROW_CKE } from "../data/arkusze";
@@ -37,6 +38,8 @@ const Wzory = () => {
 			items: tab === "karta" && tylkoPodstawa ? s.items.filter((it) => it.poziom !== "R") : s.items,
 		}))
 		.filter((s) => s.items.length > 0);
+
+	useSubReveal();
 
 	return (
 		<main className="subpage">

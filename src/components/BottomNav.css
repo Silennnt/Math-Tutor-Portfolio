@@ -100,6 +100,23 @@
 	}
 }
 
+/* płynna zmiana szerokości między stroną główną a podstronami */
+.bottom-nav--morph {
+	overflow: hidden;
+	box-sizing: border-box;
+}
+.bottom-nav--morph a {
+	animation: navItemIn 0.45s ease both;
+}
+@keyframes navItemIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
 @media print {
 	.bottom-nav {
 		display: none !important;
