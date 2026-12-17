@@ -1,11 +1,12 @@
 import Tex from "./Tex";
 
-// Wartości funkcji trygonometrycznych dla 30°, 45° i 60° w czytelnej tabeli.
-const KATY = ["30^\\circ", "45^\\circ", "60^\\circ"];
+// Wartości funkcji trygonometrycznych dla tych samych kątów co na karcie CKE.
+// null = wartość nie istnieje
+const KATY = ["0^\\circ", "30^\\circ", "45^\\circ", "60^\\circ", "90^\\circ"];
 const WIERSZE = [
-	["\\sin\\alpha", ["\\dfrac{1}{2}", "\\dfrac{\\sqrt2}{2}", "\\dfrac{\\sqrt3}{2}"]],
-	["\\cos\\alpha", ["\\dfrac{\\sqrt3}{2}", "\\dfrac{\\sqrt2}{2}", "\\dfrac{1}{2}"]],
-	["\\operatorname{tg}\\alpha", ["\\dfrac{\\sqrt3}{3}", "1", "\\sqrt3"]],
+	["\\sin\\alpha", ["0", "\\dfrac{1}{2}", "\\dfrac{\\sqrt2}{2}", "\\dfrac{\\sqrt3}{2}", "1"]],
+	["\\cos\\alpha", ["1", "\\dfrac{\\sqrt3}{2}", "\\dfrac{\\sqrt2}{2}", "\\dfrac{1}{2}", "0"]],
+	["\\operatorname{tg}\\alpha", ["0", "\\dfrac{\\sqrt3}{3}", "1", "\\sqrt3", null]],
 ];
 
 const TrigTable = () => (
@@ -30,7 +31,7 @@ const TrigTable = () => (
 					</th>
 					{wartosci.map((w, i) => (
 						<td key={i}>
-							<Tex tex={w} />
+							{w === null ? <span className="trig-none">nie istnieje</span> : <Tex tex={w} />}
 						</td>
 					))}
 				</tr>

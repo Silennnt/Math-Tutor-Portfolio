@@ -116,7 +116,16 @@ const Wzory = () => {
 												<TrigTable />
 											) : (
 												<div className="formula-tex">
-													<Tex tex={it.tex} block />
+													{it.tex.includes("\\qquad") ? (
+														// kilka wzorów w jednej linii: na wąskim ekranie łamią się pod sobą
+														<div className="formula-parts">
+															{it.tex.split("\\qquad").map((part) => (
+																<Tex key={part} tex={part.trim()} block />
+															))}
+														</div>
+													) : (
+														<Tex tex={it.tex} block />
+													)}
 												</div>
 											)}
 											{(it.note || (it.poziom === "R" && s.poziom !== "R")) && (

@@ -592,10 +592,18 @@
 	font-size: 1.08em;
 }
 
+/* kilka wzorów w jednej linii łamie się na wąskim ekranie */
+.formula-parts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 2em;
+}
+
 /* tabela wartości trygonometrycznych */
 .trig-table {
 	width: 100%;
-	max-width: 380px;
+	max-width: 460px;
 	margin: 6px 0 8px;
 	border-collapse: separate;
 	border-spacing: 0;
@@ -626,6 +634,17 @@
 }
 .trig-table .katex {
 	font-size: 1.12em;
+}
+.trig-none {
+	display: block;
+	font-size: 0.78rem;
+	line-height: 1.25;
+}
+@media (max-width: 480px) {
+	.trig-table th,
+	.trig-table td {
+		padding: 9px 3px;
+	}
 }
 
 /* rysunki trójkątów charakterystycznych */
