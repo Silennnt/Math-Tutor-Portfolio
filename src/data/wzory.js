@@ -11,8 +11,8 @@ export const WZORY = {
 			title: "Wartość bezwzględna",
 			items: [
 				{ tex: t`|x|=\begin{cases} x, & x\ge 0\\ -x, & x<0\end{cases}` },
-				{ tex: t`|x-a|\le b \iff a-b\le x\le a+b`, note: "dla b ≥ 0" , poziom: "R" },
-				{ tex: t`|x-a|\ge b \iff x\le a-b \ \lor\ x\ge a+b`, note: "dla b ≥ 0" , poziom: "R" },
+				{ tex: t`|x-a|\le b \iff a-b\le x\le a+b`, note: "dla b ≥ 0; od matury 2025 tylko rozszerzenie", poziom: "R" },
+				{ tex: t`|x-a|\ge b \iff x\le a-b \ \lor\ x\ge a+b`, note: "dla b ≥ 0; od matury 2025 tylko rozszerzenie", poziom: "R" },
 				{ tex: t`|a+b|\le|a|+|b|`, poziom: "R" },
 			],
 		},
@@ -182,6 +182,13 @@ export const WZORY = {
 	],
 
 	podstawa: [
+		{
+			title: "Równania z wartością bezwzględną",
+			items: [
+				{ tex: t`|x-a|=b\iff x=a-b\ \lor\ x=a+b`, note: "dla b ≥ 0; np. |x + 4| = 5 daje x = −9 lub x = 1" },
+				{ tex: t`|x-a|`, note: "odległość liczby x od liczby a na osi liczbowej" },
+			],
+		},
 		{
 			title: "Dziedzina i wykresy",
 			items: [
