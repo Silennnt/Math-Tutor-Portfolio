@@ -194,7 +194,6 @@ export const WZORY = {
 			items: [
 				{ tex: t`\dfrac{1}{g(x)}:\ g(x)\ne0\qquad \sqrt{g(x)}:\ g(x)\ge0\qquad \log_a g(x):\ g(x)>0`, note: "zawsze zaczynaj od dziedziny" },
 				{ tex: t`y=f(x-p)+q`, note: "przesunięcie wykresu o wektor [p, q]" },
-				{ tex: t`y=-f(x)\ \text{(symetria względem }Ox)\qquad y=f(-x)\ \text{(względem }Oy)` },
 				{ tex: t`\log_a 1=0\qquad \log_a a=1` },
 			],
 		},
@@ -248,6 +247,12 @@ export const WZORY = {
 	],
 
 	rozszerzenie: [
+		{
+			title: "Przekształcenia wykresów",
+			items: [
+				{ tex: t`y=-f(x)\ \text{(symetria względem }Ox)\qquad y=f(-x)\ \text{(względem }Oy)` },
+			],
+		},
 		{
 			title: "Wielomiany i równania",
 			items: [
