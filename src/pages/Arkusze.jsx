@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import SubHeader from "./SubHeader";
+import { ReviewBanner } from "../components/ReviewPromo";
 import { useSubReveal } from "./useSubReveal";
 import { ARKUSZE, ARCHIWUM, CKE_PAGES, PROBNE, CKE_MATERIALY, CKE_MATERIALY_F2015 } from "../data/arkusze";
 import { routeHref, sectionHref } from "../utils/routes";
@@ -144,6 +145,7 @@ const Arkusze = () => {
 
 			<section className="sub-section">
 				<div className="sub-container">
+					<ReviewBanner />
 					<div className="filters">
 						<Segmented label="Rodzaj" options={RODZAJE} value={rodzaj} onChange={setRodzaj} />
 						<Segmented label="Poziom" options={POZIOMY} value={poziom} onChange={setPoziom} />

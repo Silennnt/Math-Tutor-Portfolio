@@ -1,0 +1,338 @@
+/* Wejście do omówienia arkusza: ten sam granat i kreda co reszta strony */
+
+.rp-new {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	flex: none;
+	padding: 4px 10px 4px 9px;
+	border-radius: 999px;
+	background: var(--chalk-y);
+	color: var(--board);
+	font-size: 0.68rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.2;
+}
+
+.rp-pulse {
+	position: relative;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--board);
+}
+
+.rp-pulse::after {
+	content: "";
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	border: 2px solid var(--board);
+	opacity: 0;
+	animation: rp-ping 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes rp-ping {
+	0% { transform: scale(0.4); opacity: 0.7; }
+	70%, 100% { transform: scale(1.4); opacity: 0; }
+}
+
+.rp-arrow {
+	flex: none;
+	transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- pasek na stronie głównej ---------- */
+.rp-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 100%;
+	margin-bottom: 1.4rem;
+	padding: 8px 14px 8px 8px;
+	border-radius: 16px;
+	border: 1px solid rgba(236, 217, 138, 0.38);
+	background:
+		linear-gradient(100deg, rgba(236, 217, 138, 0.1), rgba(236, 217, 138, 0.02) 60%),
+		var(--surface);
+	color: var(--text);
+	text-decoration: none;
+	text-align: left;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+	position: relative;
+	overflow: hidden;
+	animation: heroIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+	transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* delikatny błysk przesuwający się co kilka sekund */
+.rp-pill::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -40%;
+	width: 30%;
+	background: linear-gradient(90deg, transparent, rgba(241, 237, 227, 0.09), transparent);
+	transform: skewX(-18deg);
+	animation: rp-shine 5.5s ease-in-out 1.2s infinite;
+	pointer-events: none;
+}
+
+@keyframes rp-shine {
+	0% { left: -40%; }
+	30%, 100% { left: 130%; }
+}
+
+.rp-pill:hover {
+	border-color: rgba(236, 217, 138, 0.7);
+	transform: translateY(-2px);
+	box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.rp-pill:hover .rp-arrow,
+.rp-banner:hover .rp-arrow {
+	transform: translateX(4px);
+}
+
+.rp-pill:active {
+	transform: scale(0.98);
+}
+
+.rp-pill .rp-arrow {
+	color: var(--chalk-y);
+}
+
+.rp-pill-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	line-height: 1.3;
+}
+
+.rp-pill-text strong {
+	font-size: 0.92rem;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+}
+
+.rp-pill-sub {
+	font-size: 0.78rem;
+	color: var(--text-2);
+}
+
+.rp-top-slot {
+	display: none;
+}
+
+@media (max-width: 900px) {
+	.rp-pill-side {
+		display: none;
+	}
+	.rp-top-slot {
+		display: flex;
+		justify-content: center;
+		padding-top: 8px;
+	}
+	.rp-top-slot .rp-pill {
+		margin-bottom: 0;
+	}
+}
+
+@media (max-width: 420px) {
+	.rp-pill {
+		gap: 10px;
+		padding-right: 12px;
+	}
+	.rp-pill-text strong {
+		font-size: 0.86rem;
+	}
+	.rp-pill-sub {
+		font-size: 0.72rem;
+	}
+}
+
+/* ---------- baner na stronie z arkuszami ---------- */
+.rp-banner {
+	display: grid;
+	grid-template-columns: 1fr 260px;
+	gap: 28px;
+	align-items: center;
+	margin-bottom: 22px;
+	padding: 26px 28px;
+	border-radius: var(--r2, 18px);
+	border: 1px solid rgba(236, 217, 138, 0.35);
+	background:
+		radial-gradient(600px 260px at 100% 0%, rgba(236, 217, 138, 0.1), transparent 70%),
+		var(--surface);
+	color: var(--text);
+	text-decoration: none;
+	transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.rp-banner:hover {
+	border-color: rgba(236, 217, 138, 0.65);
+	transform: translateY(-2px);
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.rp-banner:active {
+	transform: scale(0.99);
+}
+
+.rp-banner h2 {
+	margin: 14px 0 8px;
+	font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+.rp-banner h2 span {
+	color: var(--chalk-y);
+}
+
+.rp-banner p {
+	margin: 0 0 18px;
+	color: var(--text-2);
+	font-size: 0.95rem;
+	line-height: 1.6;
+	max-width: 520px;
+}
+
+.rp-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border-radius: 12px;
+	background: var(--chalk-w);
+	color: var(--board);
+	font-weight: 800;
+	font-size: 0.9rem;
+	box-shadow: 0 2px 0 #b9b2a3;
+}
+
+/* mały podgląd strony omówienia */
+.rp-preview {
+	position: relative;
+	padding-bottom: 18px;
+}
+
+.rp-card {
+	padding: 14px;
+	border-radius: 14px;
+	background: var(--board);
+	border: 1px solid var(--line-2);
+	display: grid;
+	gap: 9px;
+	transform: rotate(1.5deg);
+	transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rp-banner:hover .rp-card {
+	transform: rotate(0deg) translateY(-2px);
+}
+
+.rp-card-h {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	font-size: 0.85rem;
+}
+
+.rp-card-h b {
+	color: var(--chalk-b);
+}
+
+.rp-card-h i {
+	font-style: normal;
+	font-size: 0.68rem;
+	font-weight: 700;
+	color: var(--chalk-y);
+	border: 1px solid rgba(236, 217, 138, 0.35);
+	border-radius: 999px;
+	padding: 1px 7px;
+}
+
+.rp-step {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	font-size: 0.78rem;
+	color: var(--text-2);
+}
+
+.rp-step em {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	font-style: normal;
+	font-weight: 800;
+	font-size: 0.68rem;
+	color: var(--chalk-y);
+	background: rgba(236, 217, 138, 0.12);
+	border: 1px solid rgba(236, 217, 138, 0.35);
+}
+
+.rp-step-ghost {
+	opacity: 0.45;
+}
+
+.rp-score {
+	position: absolute;
+	right: -8px;
+	bottom: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 8px 12px;
+	border-radius: 12px;
+	background: var(--surface-2);
+	border: 1px solid rgba(181, 216, 168, 0.45);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+	transform: rotate(-2deg);
+}
+
+.rp-score span {
+	font-size: 0.62rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-2);
+	font-weight: 700;
+}
+
+.rp-score b {
+	color: var(--chalk-g);
+	font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+	.rp-banner {
+		grid-template-columns: 1fr;
+		padding: 20px;
+		gap: 0;
+	}
+	.rp-preview {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rp-pulse::after,
+	.rp-pill::before {
+		animation: none;
+	}
+}
+
+@media (max-width: 420px) {
+	.rp-hide-sm {
+		display: none;
+	}
+}

@@ -1,5 +1,6 @@
 import "./Hero.css";
 import { routeHref } from "../utils/routes";
+import { ReviewPill } from "./ReviewPromo";
 
 const Hero = () => {
 	return (
@@ -46,8 +47,12 @@ const Hero = () => {
 
 
 			<div className="container hero-container">
+				<div className="rp-top-slot">
+					<ReviewPill where="top" />
+				</div>
 				<div className="hero-wrapper">
 					<div className="hero-text-side">
+						<ReviewPill />
 						<div className="hero-eyebrow">
 							<div className="hero-dot"></div>
 							<span className="eyebrow-content">
