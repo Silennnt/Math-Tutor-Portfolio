@@ -55,14 +55,14 @@ const Hero = () => {
 						<ReviewPill />
 						<div className="hero-eyebrow">
 							<div className="hero-dot"></div>
-							<span className="eyebrow-content">
+							<h1 className="eyebrow-content">
 								Korepetycje z matematyki <span className="mobile-hide">·{" "}</span>
 								<br className="mobile-break" />
 								Radzionków & Online
-							</span>
+							</h1>
 						</div>
 
-						<h1 className="hero-h1">
+						<p className="hero-h1">
 							Wiedza
 							<br />
 							<span className="line2">
@@ -70,7 +70,7 @@ const Hero = () => {
 								<br />
 								Sukces
 							</span>
-						</h1>
+						</p>
 
 						<p className="hero-sub">
 							Matematyka to nie schematy do zapamiętania — to język myślenia.

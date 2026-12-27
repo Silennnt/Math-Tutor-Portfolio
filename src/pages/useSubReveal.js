@@ -7,13 +7,20 @@ const SELECTOR = ".year-card, .formula-card, .probne-head, .archive, .info-card"
 // więc łapie też karty pokazane po zmianie filtrów.
 export const useSubReveal = () => {
 	useEffect(() => {
-		const els = [...document.querySelectorAll(SELECTOR)].filter((el) => el.dataset.reveal !== "in");
+		const els = [...document.querySelectorAll(SELECTOR)].filter((el) => !["in", "od-razu"].includes(el.dataset.reveal));
 		if (!els.length) return;
 
 		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 		if (reduce || !("IntersectionObserver" in window)) {
 			els.forEach((el) => (el.dataset.reveal = "in"));
 			return;
+		}
+
+		// karty z gotowego HTML-a, które już widać na ekranie, zostają bez animacji (inaczej by mignęły)
+		if ("gotowy" in (document.getElementById("root")?.dataset ?? {})) {
+			els.forEach((el) => {
+				if (!el.dataset.reveal && el.getBoundingClientRect().top < window.innerHeight) el.dataset.reveal = "od-razu";
+			});
 		}
 
 		const firstPaint = !document.querySelector('[data-reveal="in"]');
@@ -33,6 +40,7 @@ export const useSubReveal = () => {
 		);
 		const start = performance.now();
 		els.forEach((el) => {
+			if (el.dataset.reveal === "od-razu") return;
 			el.dataset.reveal = "wait";
 			io.observe(el);
 		});
