@@ -589,7 +589,7 @@
 }
 
 .formula-tex .katex {
-	font-size: 1.08em;
+	font-size: calc(1.08em * var(--fit, 1));
 }
 
 /* kilka wzorów w jednej linii łamie się na wąskim ekranie */
