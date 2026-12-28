@@ -171,7 +171,7 @@ const Offer = () => {
                   <div className="feat"><div className="feat-dot v"></div>Skupione środowisko</div>
                   <div className="feat"><div className="feat-dot v"></div>Po szkole lub weekend</div>
                   <div className="feat"><div className="feat-dot v"></div>Bezpośredni kontakt</div>
-                  <div className="feat"><div className="feat-dot v"></div>Bytom · Piekary · T-Góry</div>
+                  <div className="feat"><div className="feat-dot v"></div>Bytom · Piekary Śl. · Tarnowskie Góry</div>
                 </div>
                 <div className="location-pill">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

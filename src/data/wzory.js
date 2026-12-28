@@ -50,10 +50,10 @@ export const WZORY = {
 		{
 			title: "Funkcja kwadratowa",
 			items: [
-				{ tex: t`f(x)=ax^2+bx+c,\quad a\ne 0,\quad \Delta=b^2-4ac` },
+				{ tex: t`f(x)=ax^2+bx+c,\quad a\ne 0\qquad \Delta=b^2-4ac` },
 				{ tex: t`x_{1,2}=\dfrac{-b\mp\sqrt{\Delta}}{2a}`, note: "Δ > 0" },
 				{ tex: t`x_0=-\dfrac{b}{2a}`, note: "Δ = 0" },
-				{ tex: t`f(x)=a(x-p)^2+q,\quad p=-\dfrac{b}{2a},\quad q=-\dfrac{\Delta}{4a}` },
+				{ tex: t`f(x)=a(x-p)^2+q\qquad p=-\dfrac{b}{2a}\qquad q=-\dfrac{\Delta}{4a}` },
 				{ tex: t`f(x)=a(x-x_1)(x-x_2)`, note: "Δ ≥ 0" },
 				{ tex: t`x_1+x_2=-\dfrac{b}{a}\qquad x_1\cdot x_2=\dfrac{c}{a}`, note: "wzory Viète’a" , poziom: "R" },
 			],
@@ -94,9 +94,9 @@ export const WZORY = {
 				{ tex: t`\dfrac{a}{\sin\alpha}=\dfrac{b}{\sin\beta}=\dfrac{c}{\sin\gamma}=2R`, note: "twierdzenie sinusów" , poziom: "R" },
 				{ tex: t`c^2=a^2+b^2-2ab\cos\gamma`, note: "twierdzenie cosinusów" },
 				{ tex: t`P=\tfrac12 a h_a=\tfrac12 ab\sin\gamma` },
-				{ tex: t`P=\sqrt{p(p-a)(p-b)(p-c)},\quad p=\dfrac{a+b+c}{2}`, note: "wzór Herona" },
+				{ tex: t`P=\sqrt{p(p-a)(p-b)(p-c)}\qquad p=\dfrac{a+b+c}{2}`, note: "wzór Herona" },
 				{ tex: t`P=\dfrac{abc}{4R}=r\cdot p` },
-				{ tex: t`h=\dfrac{a\sqrt3}{2},\quad P=\dfrac{a^2\sqrt3}{4},\quad R=\dfrac{a\sqrt3}{3},\quad r=\dfrac{a\sqrt3}{6}`, note: "trójkąt równoboczny" },
+				{ tex: t`h=\dfrac{a\sqrt3}{2}\qquad P=\dfrac{a^2\sqrt3}{4}\qquad R=\dfrac{a\sqrt3}{3}\qquad r=\dfrac{a\sqrt3}{6}`, note: "trójkąt równoboczny" },
 				{ tex: t`R=\tfrac12c\qquad r=\dfrac{a+b-c}{2}\qquad h_c=\dfrac{ab}{c}`, note: "trójkąt prostokątny, c – przeciwprostokątna" },
 				{ tex: t`\dfrac{P_1}{P_2}=k^2`, note: "pola figur podobnych w skali k" },
 			],
@@ -123,7 +123,7 @@ export const WZORY = {
 				{ tex: t`y=a_1x+b_1\parallel y=a_2x+b_2\iff a_1=a_2`, note: "proste równoległe" },
 				{ tex: t`y=a_1x+b_1\perp y=a_2x+b_2\iff a_1a_2=-1`, note: "proste prostopadłe", poziom: "R" },
 				{ tex: t`(y-y_A)(x_B-x_A)=(y_B-y_A)(x-x_A)`, note: "prosta przez A i B" },
-				{ tex: t`d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}`, note: "odległość punktu od prostej" },
+				{ tex: t`d=\dfrac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}`, note: "odległość punktu od prostej; od matury 2025 tylko rozszerzenie", poziom: "R" },
 				{ tex: t`(x-a)^2+(y-b)^2=r^2`, note: "okrąg o środku (a, b)" },
 				{ tex: t`x^2+y^2-2ax-2by+c=0\qquad c=a^2+b^2-r^2`, note: "postać ogólna okręgu o środku (a, b)", poziom: "R" },
 				{ tex: t`P_{\triangle ABC}=\tfrac12\big|(x_B-x_A)(y_C-y_A)-(y_B-y_A)(x_C-x_A)\big|`, note: "pole trójkąta z wierzchołków", poziom: "R" },
@@ -163,7 +163,7 @@ export const WZORY = {
 				{ tex: t`P(S_n=k)=\binom{n}{k}p^k(1-p)^{n-k}`, note: "schemat Bernoulliego", poziom: "R" },
 				{ tex: t`\bar x=\dfrac{x_1+\ldots+x_n}{n}`, note: "średnia arytmetyczna" },
 				{ tex: t`\dfrac{a+b}{2}\ge\sqrt{ab}`, note: "średnia arytmetyczna i geometryczna, a, b ≥ 0; równość ⇔ a = b", poziom: "R" },
-				{ tex: t`\sigma^2=\dfrac{(x_1-\bar x)^2+\ldots+(x_n-\bar x)^2}{n},\quad \sigma=\sqrt{\sigma^2}`, note: "wariancja i odchylenie standardowe" },
+				{ tex: t`\sigma^2=\dfrac{(x_1-\bar x)^2+\ldots+(x_n-\bar x)^2}{n}\qquad \sigma=\sqrt{\sigma^2}`, note: "wariancja i odchylenie standardowe" },
 			],
 		},
 		{
@@ -258,7 +258,7 @@ export const WZORY = {
 			items: [
 				{ tex: t`W(a)=0 \iff (x-a)\mid W(x)`, note: "twierdzenie Bézouta; reszta z dzielenia przez (x − a) to W(a)" },
 				{ tex: t`x=\dfrac pq,\quad p\mid a_0,\ q\mid a_n`, note: "kandydaci na pierwiastki wymierne" },
-				{ tex: t`x_1+x_2+x_3=-\dfrac ba,\quad x_1x_2+x_1x_3+x_2x_3=\dfrac ca,\quad x_1x_2x_3=-\dfrac da`, note: "Viète dla ax³ + bx² + cx + d" },
+				{ tex: t`x_1+x_2+x_3=-\dfrac ba\qquad x_1x_2+x_1x_3+x_2x_3=\dfrac ca\qquad x_1x_2x_3=-\dfrac da`, note: "Viète dla ax³ + bx² + cx + d" },
 				{ tex: t`|x_1-x_2|=\dfrac{\sqrt\Delta}{|a|}` },
 				{ tex: t`x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2` },
 				{ tex: t`\dfrac1{x_1}+\dfrac1{x_2}=\dfrac{x_1+x_2}{x_1x_2}` },
@@ -282,7 +282,7 @@ export const WZORY = {
 				{ tex: t`\sin x=\sin a\iff x=a+2k\pi\ \lor\ x=\pi-a+2k\pi` },
 				{ tex: t`\cos x=\cos a\iff x=a+2k\pi\ \lor\ x=-a+2k\pi` },
 				{ tex: t`\operatorname{tg}x=\operatorname{tg}a\iff x=a+k\pi`, note: "k – liczba całkowita" },
-				{ tex: t`T=\dfrac{2\pi}{|b|}\ \text{dla}\ \sin(bx),\cos(bx);\qquad T=\dfrac{\pi}{|b|}\ \text{dla}\ \operatorname{tg}(bx)`, note: "okres podstawowy" },
+				{ tex: t`T=\dfrac{2\pi}{|b|}\ \text{dla}\ \sin(bx),\cos(bx)\qquad T=\dfrac{\pi}{|b|}\ \text{dla}\ \operatorname{tg}(bx)`, note: "okres podstawowy" },
 			],
 		},
 		{
@@ -313,8 +313,8 @@ export const WZORY = {
 		{
 			title: "Stereometria",
 			items: [
-				{ tex: t`\text{krawędzie boczne równe}\Rightarrow\text{spodek wysokości w środku okręgu opisanego na podstawie}` },
-				{ tex: t`\text{ściany boczne jednakowo nachylone}\Rightarrow\text{spodek w środku okręgu wpisanego}` },
+				{ tex: t`\text{krawędzie boczne równe}\qquad \Rightarrow\text{spodek wysokości w środku okręgu opisanego na podstawie}` },
+				{ tex: t`\text{ściany boczne jednakowo nachylone}\qquad \Rightarrow\text{spodek w środku okręgu wpisanego}` },
 				{ tex: t`H=\dfrac{a\sqrt6}{3},\qquad V=\dfrac{a^3\sqrt2}{12}`, note: "czworościan foremny o krawędzi a" },
 				{ tex: t`r^2+d^2=R^2`, note: "przekrój kuli płaszczyzną w odległości d od środka" },
 			],

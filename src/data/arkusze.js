@@ -166,6 +166,20 @@ export const CKE_MATERIALY_F2015 =
 
 export const PROBNE = [
 	{
+		id: "2612",
+		formula: "2023",
+		nazwa: "Grudzień 2026",
+		typ: "Próbny egzamin maturalny",
+		arkusze: [
+			{
+				poziom: "podstawowy",
+				kod: "MMAP-P0-100-2612",
+				arkusz: `${EG}/33287/2c9f4f5b4c18c0deaa48cd6e427f356bd93ab96a0b82234fbb1851f36858ab84`,
+				zasady: `${EG}/33302/f248b5924a0779765ee69913a62fbab0fafc762f0d24ac6310e551324d64d2d0`,
+			},
+		],
+	},
+	{
 		id: "2603",
 		formula: "2023",
 		nazwa: "Marzec 2026",

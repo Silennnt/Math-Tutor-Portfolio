@@ -636,7 +636,7 @@
 
 @media (max-width: 900px) {
 	.hero-wrapper {
-		flex-direction: column-reverse;
+		flex-direction: column;
 		text-align: center;
 		margin-top: 20px;
 	}
@@ -655,7 +655,28 @@
 	}
 }
 
+/* telefon: nagłówek i przycisk mieszczą się na pierwszym ekranie, tablica pod nimi */
 @media (max-width: 600px) {
+	#hero {
+		justify-content: flex-start;
+		padding-top: 72px;
+	}
+	.hero-wrapper {
+		margin-top: 16px;
+		gap: 32px;
+	}
+	.hero-eyebrow,
+	.hero-h1 {
+		margin-bottom: 0.75rem;
+	}
+	.hero-sub {
+		font-size: 0.98rem;
+		line-height: 1.5;
+		margin-bottom: 1.25rem;
+	}
+	.board-body {
+		height: 240px;
+	}
 	.mobile-break {
 		display: block;
 	}

@@ -315,13 +315,6 @@ h4 {
 	font-weight: 800;
 }
 
-.promo-badge {
-	background: rgba(236, 217, 138, 0.12);
-	border-color: rgba(236, 217, 138, 0.35);
-	color: var(--chalk-y);
-	font-family: var(--font-body);
-}
-
 .price-features .check {
 	color: var(--chalk-g);
 }
@@ -685,10 +678,6 @@ button {
 .about-desc,
 .step-card p {
 	color: var(--text-2);
-}
-
-.price-old {
-	color: var(--muted);
 }
 
 /* wyraźny tekst na jasnym przycisku pobierania */

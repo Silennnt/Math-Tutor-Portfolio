@@ -12,7 +12,7 @@ const Pricing = () => {
           <span className="tag">// Cennik</span>
           <h2>Przejrzyste<br /><span className="gradient-text">pakiety</span></h2>
           <p style={{ color: '#a4afc3', fontSize: '0.88rem', marginTop: '0.5rem' }}>
-            Cena za godzinę lekcyjną (60 min).
+            Cena za 60 minut zajęć.
           </p>
         </div>
 
@@ -23,13 +23,9 @@ const Pricing = () => {
             <h3>Matematyka Podstawowa</h3>
             <p className="desc">Dla uczniów liceum i technikum przygotowujących się do matury na poziomie podstawowym.</p>
             <div className="price-wrapper">
-              <span className="price-old">90 PLN</span>
               <div className="price-amount" style={{ marginBottom: 0 }}>
-                <span className="price-big">70</span>
+                <span className="price-big">90</span>
                 <span className="price-small">PLN / 60 min</span>
-              </div>
-              <div>
-                <span className="promo-badge">LIMITOWANA OFERTA: -20 PLN</span>
               </div>
             </div>
             <ul className="price-features">
@@ -46,13 +42,9 @@ const Pricing = () => {
             <h3>Wsparcie Bieżące</h3>
             <p className="desc">Regularna pomoc w materiale szkolnym, pozwalająca zachować systematyczność i opanować bieżące tematy.</p>
             <div className="price-wrapper">
-              <span className="price-old">90 PLN</span>
               <div className="price-amount" style={{ marginBottom: 0 }}>
-                <span className="price-big">70</span>
+                <span className="price-big">90</span>
                 <span className="price-small">PLN / 60 min</span>
-              </div>
-              <div>
-                <span className="promo-badge">LIMITOWANA OFERTA: -20 PLN</span>
               </div>
             </div>
             <ul className="price-features">
@@ -69,13 +61,9 @@ const Pricing = () => {
             <h3>Matematyka Rozszerzona</h3>
             <p className="desc">Intensywne przygotowanie do matury rozszerzonej z wykorzystaniem autorskich arkuszy i zaawansowanych metod.</p>
             <div className="price-wrapper">
-              <span className="price-old">100 PLN</span>
               <div className="price-amount" style={{ marginBottom: 0 }}>
-                <span className="price-big">80</span>
+                <span className="price-big">100</span>
                 <span className="price-small">PLN / 60 min</span>
-              </div>
-              <div>
-                <span className="promo-badge">LIMITOWANA OFERTA: -20 PLN</span>
               </div>
             </div>
             <ul className="price-features">

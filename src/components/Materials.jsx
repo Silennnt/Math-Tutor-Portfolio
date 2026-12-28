@@ -36,7 +36,7 @@ const Materials = () => {
           <h3>Autorski arkusz maturalny: rozszerzenie</h3>
           <p>
             Udostępniam autorski arkusz, który wymaga pełnego zaangażowania i weryfikuje rzeczywistą wiedzę. 
-            Zasady są przejrzyste: <strong style={{ color: 'var(--text)' }}>brak gotowych odpowiedzi i omówień.</strong>{' '}
+            Zasady są przejrzyste: <strong style={{ color: 'var(--text)' }}>nie dołączam klucza odpowiedzi.</strong>{' '}
             To doskonała okazja, aby samodzielnie zmierzyć się z zadaniami o wysokim stopniu trudności przed przystąpieniem do właściwego egzaminu.
           </p>
 
