@@ -31,7 +31,7 @@ const firma = {
 	url: `${SITE}/`,
 	image: `${SITE}/og-image.jpg`,
 	telephone: "+48517431322",
-	priceRange: "70–100 zł / 60 min",
+	priceRange: "80–90 zł / 60 min",
 	address: {
 		"@type": "PostalAddress",
 		addressLocality: "Radzionków",
