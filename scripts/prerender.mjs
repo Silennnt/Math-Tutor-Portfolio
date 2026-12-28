@@ -96,6 +96,8 @@ for (const slug of existsSync(OMOWIENIA) ? readdirSync(OMOWIENIA) : []) {
 	urls.push(url);
 }
 
+if (existsSync(join(DIST, "prywatnosc", "index.html"))) urls.push(`${SITE}/prywatnosc/`);
+
 writeFileSync(
 	join(DIST, "404.html"),
 	`<!doctype html>
