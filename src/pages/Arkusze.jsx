@@ -26,6 +26,13 @@ const FORMULY = [
 
 const LATA = [...new Set(ARKUSZE.map((a) => a.rok))];
 
+// 1 arkusz, 2–4 arkusze (też 22–24, 32–34…), poza tym arkuszy
+const odmianaArkuszy = (n) => {
+	if (n === 1) return "arkusz";
+	const [d, dd] = [n % 10, n % 100];
+	return d >= 2 && d <= 4 && !(dd >= 12 && dd <= 14) ? "arkusze" : "arkuszy";
+};
+
 const PdfIcon = () => (
 	<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
 		<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -166,7 +173,7 @@ const Arkusze = () => {
 					<p className="result-count" aria-live="polite">
 						{liczba > 0 ? (
 							<>
-								Pokazuję <strong>{liczba}</strong> {liczba === 1 ? "arkusz" : liczba < 5 ? "arkusze" : "arkuszy"}
+								Pokazuję <strong>{liczba}</strong> {odmianaArkuszy(liczba)}
 							</>
 						) : (
 							<>

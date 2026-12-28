@@ -34,8 +34,8 @@ const About = () => {
 						<strong style={{ color: "var(--text)" }}>
 							realnych wymaganiach egzaminacyjnych
 						</strong>{" "}
-						i tzw. "pewniakach maturalnych". Nie tracimy czasu na teorię, która
-						nie przekłada się na wyniki.
+						i tzw. "pewniakach maturalnych". Teorię tłumaczę na zadaniach, żeby od
+						razu było widać, do czego służy.
 					</p>
 
 					<p className="about-desc">

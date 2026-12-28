@@ -106,6 +106,8 @@ const Contact = () => {
         <p>© 2026 DC Math · Korepetycje z matematyki</p>
         <p style={{ marginTop: '0.4rem' }}>
           <a href="https://dcmath.edu.pl" style={{ color: 'var(--muted)', textDecoration: 'none' }}>dcmath.edu.pl</a>
+          {' · '}
+          <a href="/prywatnosc/" style={{ color: 'var(--muted)' }}>Prywatność i cookies</a>
         </p>
       </footer>
     </>

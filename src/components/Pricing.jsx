@@ -12,7 +12,7 @@ const Pricing = () => {
           <span className="tag">// Cennik</span>
           <h2>Przejrzyste<br /><span className="gradient-text">pakiety</span></h2>
           <p style={{ color: '#a4afc3', fontSize: '0.88rem', marginTop: '0.5rem' }}>
-            Cena za godzinę lekcyjną (60 min).
+            Cena za 60 minut zajęć.
           </p>
         </div>
 

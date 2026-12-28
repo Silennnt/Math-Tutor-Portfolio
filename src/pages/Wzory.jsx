@@ -3,6 +3,7 @@ import "katex/dist/katex.min.css";
 import SubHeader from "./SubHeader";
 import { useSubReveal } from "./useSubReveal";
 import Tex from "../components/Tex";
+import FitFormula from "../components/FitFormula";
 import SpecialTriangles from "../components/SpecialTriangles";
 import TrigTable from "../components/TrigTable";
 import { WZORY } from "../data/wzory";
@@ -115,7 +116,7 @@ const Wzory = () => {
 											) : it.fig === "tabela-tryg" ? (
 												<TrigTable />
 											) : (
-												<div className="formula-tex">
+												<FitFormula>
 													{it.tex.includes("\\qquad") ? (
 														// kilka wzorów w jednej linii: na wąskim ekranie łamią się pod sobą
 														<div className="formula-parts">
@@ -126,7 +127,7 @@ const Wzory = () => {
 													) : (
 														<Tex tex={it.tex} block />
 													)}
-												</div>
+												</FitFormula>
 											)}
 											{(it.note || (it.poziom === "R" && s.poziom !== "R")) && (
 												<p className="formula-note">
